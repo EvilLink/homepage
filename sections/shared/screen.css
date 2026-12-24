@@ -17,7 +17,17 @@
 }
 .screen-back { padding-bottom: .45rem; font-weight: 600; white-space: nowrap; }
 
-main { padding-block: clamp(1.8rem, 4.4vw, 4rem) clamp(3rem, 7vw, 6rem); }
+main { padding-block: clamp(2.6rem, 5.4vw, 5rem) clamp(3rem, 7vw, 6rem); }
+
+/* Só o alto da lua passa do livro. O halo some antes do fim da tela, que pode ser curta. */
+main.moonlit::before {
+  --moon: clamp(11rem, 27vw, 27rem);
+  --moon-x: 67%;
+  --moon-y: calc(var(--moon) + .9rem);
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(#000 45%, transparent 92%);
+}
 
 .volume {
   display: grid;

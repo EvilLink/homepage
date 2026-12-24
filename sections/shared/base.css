@@ -90,6 +90,42 @@ button, input { font: inherit; color: inherit; }
 
 .board { height: 14px; background: var(--wood); box-shadow: inset 0 2px 0 var(--wood-light), 0 10px 24px rgb(0 0 0 / .45); }
 
+/* A lua de sangue nasce atrás do livro aberto, na estante e nas telas. --moon: raio e centro. */
+.moonlit { position: relative; isolation: isolate; }
+.moonlit::before {
+  content: "";
+  z-index: -1;
+  background:
+    radial-gradient(circle calc(var(--moon) * .16) at calc(var(--moon-x) - var(--moon) * .52) calc(var(--moon-y) - var(--moon) * .5), rgb(40 6 14 / .5) 80%, transparent),
+    radial-gradient(circle calc(var(--moon) * .1) at calc(var(--moon-x) - var(--moon) * .2) calc(var(--moon-y) - var(--moon) * .74), rgb(40 6 14 / .4) 80%, transparent),
+    radial-gradient(circle calc(var(--moon) * .22) at calc(var(--moon-x) + var(--moon) * .6) calc(var(--moon-y) - var(--moon) * .36), rgb(40 6 14 / .38) 80%, transparent),
+    radial-gradient(circle var(--moon) at var(--moon-x) var(--moon-y), #8E2A24, #7A1C1F 65%, #5C121B calc(100% - 1px), transparent),
+    radial-gradient(circle calc(var(--moon) * 1.6) at var(--moon-x) var(--moon-y), rgb(140 24 34 / .3) 55%, transparent);
+}
+
+/* Da estante para a tela e de volta: a página aberta vira a folha, a capa vira o livro inteiro, e o nome encolhe
+   na mesma tábua. O navegador que não conhece a transição só troca de página. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+:is(.name, .screen-top .display) { view-transition-name: name; }
+:is(.name, .screen-top) + .board { view-transition-name: board; }
+:is(.is-open .cover-inside, .volume) { view-transition-name: volume; }
+:is(.is-open .page, .sheet) { view-transition-name: sheet; }
+
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: var(--ease); }
+::view-transition-group(sheet) { z-index: 1; background: var(--paper); }
+/* O texto antigo sai logo e o novo só entra com a folha quase no lugar: nenhum dos dois é lido esticado. */
+::view-transition-old(sheet) { animation-duration: .14s; }
+::view-transition-new(sheet) { animation-duration: .3s; animation-delay: .32s; }
+::view-transition-old(sheet), ::view-transition-new(sheet) { height: 100%; object-fit: cover; object-position: 0 0; }
+::view-transition-old(volume), ::view-transition-new(volume) { height: 100%; }
+/* Nesta largura o nome tem duas linhas na estante e uma nas telas: um sai antes de o outro entrar. */
+@media (max-width: 900px) {
+  ::view-transition-old(name) { animation-duration: .14s; }
+  ::view-transition-new(name) { animation-duration: .3s; animation-delay: .32s; }
+}
+
 /* Sem JavaScript, some o que só funciona com ele. */
 html:not(.js) :is(.demo, .mirror-flip, .empty-hint) { display: none; }
 

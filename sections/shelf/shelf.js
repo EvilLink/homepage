@@ -42,7 +42,26 @@ for (const book of books) {
   });
 }
 
-// Um livro abre sozinho para mostrar que a estante é o menu: o primeiro ou, ao voltar de uma tela, o último que o
-// visitante abriu.
+// O livro que abre na chegada. Quem vem de uma tela encontra o livro dela, mesmo que tenha entrado no site direto por
+// lá; ao recarregar a página, vale o último que o visitante abriu.
+function bookOnArrival() {
+  const [visit] = performance.getEntriesByType('navigation');
+  const origin = books.findIndex(book => findAll('a', book).some(link => link.href === document.referrer));
+  if (visit?.type === 'navigate' && origin >= 0) rememberBook(origin);
+  return books[recallBook()] ?? books[0];
+}
+
+// Na volta com transição, a tela encolhe até virar o livro, que precisa estar aberto antes de a estante aparecer.
+// Pelo botão voltar do navegador, a estante pode reaparecer como estava, já com ele aberto.
+addEventListener('pagereveal', event => {
+  if (!event.viewTransition || find('.book.is-open')) return;
+  visitorMoved = true;
+  const bookcase = find('.bookcase');
+  bookcase.classList.add('is-still');
+  openBook(bookOnArrival());
+  event.viewTransition.finished.finally(() => bookcase.classList.remove('is-still'));
+});
+
+// Sem transição, um livro abre sozinho para mostrar que a estante é o menu.
 openBook(null);
-setTimeout(() => { if (!visitorMoved) openBook(books[recallBook()] ?? books[0]); }, 650);
+setTimeout(() => { if (!visitorMoved) openBook(bookOnArrival()); }, 650);

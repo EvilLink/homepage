@@ -6,8 +6,6 @@
   --name-size: calc(var(--content) * .0918);
   --plank: 12px;
   --groups: 4; /* quantos livros: ao acrescentar um, mude só aqui e dê a ele o próximo --floor no shelf.html */
-  position: relative;
-  isolation: isolate;
   padding-top: var(--name-top);
   overflow-x: clip;
 }
@@ -132,18 +130,6 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
   background: linear-gradient(270deg, rgb(20 6 12 / .7), transparent);
 }
 
-/* A lua de sangue nasce atrás do livro aberto. --moon: raio e centro. */
-.bookcase::before {
-  content: "";
-  z-index: -1;
-  background:
-    radial-gradient(circle calc(var(--moon) * .16) at calc(var(--moon-x) - var(--moon) * .52) calc(var(--moon-y) - var(--moon) * .5), rgb(40 6 14 / .5) 80%, transparent),
-    radial-gradient(circle calc(var(--moon) * .1) at calc(var(--moon-x) - var(--moon) * .2) calc(var(--moon-y) - var(--moon) * .74), rgb(40 6 14 / .4) 80%, transparent),
-    radial-gradient(circle calc(var(--moon) * .22) at calc(var(--moon-x) + var(--moon) * .6) calc(var(--moon-y) - var(--moon) * .36), rgb(40 6 14 / .38) 80%, transparent),
-    radial-gradient(circle var(--moon) at var(--moon-x) var(--moon-y), #8E2A24, #7A1C1F 65%, #5C121B calc(100% - 1px), transparent),
-    radial-gradient(circle calc(var(--moon) * 1.6) at var(--moon-x) var(--moon-y), rgb(140 24 34 / .3) 55%, transparent);
-}
-
 /* Os morcegos saem de dentro do livro que abre. --bx e --by: até onde cada um voa; --at: quando sai. */
 .bats { position: absolute; z-index: 2; pointer-events: none; }
 .bats svg {
@@ -177,6 +163,9 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
   74% { transform: scale(1.02, .97) skewX(1deg); }
 }
 @keyframes glow { 0%, 100%, 52% { opacity: 1; } 37% { opacity: .82; } 74% { opacity: .9; } }
+
+/* Na volta de uma tela, o livro já aparece aberto: quem se move é a transição entre as páginas. */
+.is-still :is(.book, .book-body, .cover, .page, .spine, .display) { transition: none !important; }
 
 /* Em tela larga a estante é uma coluna à esquerda, do nome até o chão. O livro escolhido sai para a direita,
    fica em pé, gira e abre, sempre no mesmo lugar. Só translate, rotate e transform mudam: nada é recalculado

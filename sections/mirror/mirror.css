@@ -62,3 +62,8 @@
 }
 .mirror-link { font-size: clamp(1.1rem, 1.5vw, 1.45rem); font-weight: 600; }
 .mirror-link:hover { text-decoration-thickness: .16em; }
+
+/* No celular a altura mínima abriria um vão entre os textos e os nomes. */
+@media (max-width: 600px) {
+  .mirror { min-height: 0; }
+}

@@ -5,7 +5,8 @@
 .story .facts span { color: var(--bone-soft); font-weight: 400; white-space: nowrap; }
 
 .record { display: grid; align-content: start; gap: 1.1rem; }
-.record .plate img { display: block; width: 100%; height: auto; }
+/* O arquivo tem uma tarja preta em cima e outra embaixo: o corte tira as duas. */
+.record .plate img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 594; object-fit: cover; }
 .record .button { text-decoration: none; }
 
 .tracks { margin: 0; padding: 0; list-style: none; counter-reset: track; }

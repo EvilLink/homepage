@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bruno Brunnett (EvilLink)</title>
   <meta name="description" content="Bruno Brunnett cuida do arquivo do Cadastro Único em Bayeux e escreveu o sistema que diz onde cada documento está. C#, Kotlin e IA para jogos.">
-  <meta name="theme-color" content="#EFF4EF">
+  <meta name="theme-color" content="#F6BDB6">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Bruno Brunnett (EvilLink)">
@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&amp;family=Rubik:wght@300..900&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer></script>
@@ -21,79 +21,152 @@
 <body>
   <a class="skip" href="#sisgerarq">Ir para os projetos</a>
 
-  <header class="room" id="top">
-    <h1 class="name"><span>Bruno</span> <span class="cut">Brunnett</span></h1>
+  <!-- Selo das lombadas: as iniciais dos dois nomes, espelhadas como no fim da página. -->
+  <svg class="visually-hidden" aria-hidden="true">
+    <symbol id="imprint" viewBox="0 0 100 200">
+      <rect width="100" height="100" fill="#F6BDB6"/><rect y="100" width="100" height="100" fill="#430F2A"/>
+      <text x="50" y="100" fill="#430F2A">B</text>
+      <g transform="translate(0 200) scale(1 -1)"><text x="50" y="100" fill="#F6BDB6">E</text></g>
+    </symbol>
+  </svg>
 
-    <div class="intro">
-      <p>Cuido do arquivo do Cadastro Único em Bayeux, na Paraíba, e escrevi o sistema que diz onde cada documento está. Estudo Ciência da Computação na UFPB, com foco em C# e IA para jogos.</p>
-      <form class="search" role="search">
-        <label for="query">O que você procura?</label>
-        <input id="query" type="search" placeholder="C#, Android, mestrado…" autocomplete="off" spellcheck="false">
-        <div class="results" role="status"></div>
-      </form>
-    </div>
+  <header class="bookcase" id="top">
+    <h1 class="display name">Bruno Brunnett</h1>
+    <div class="board"></div>
+    <p class="intro">Cuido do arquivo do Cadastro Único em Bayeux, na Paraíba, e escrevi o sistema que diz onde cada documento está. Estudo Ciência da Computação na UFPB, com foco em C# e IA para jogos.</p>
 
-    <!-- Projeto novo: acrescente a pasta (li) na gaveta e a seção dele no main. A busca lê o nome da pasta e o data-terms. -->
-    <nav class="stage" aria-label="Gavetas do armário">
-      <div class="armario">
-        <div class="armario-top"></div>
-
-        <div class="slot" style="--reach:1">
-          <div class="gaveta" data-name="Sistemas">
-            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-sistemas"><span class="handle"></span><span class="label"><span>Sistemas</span></span></button>
-            <ul class="pastas" id="gaveta-sistemas">
-              <li class="pasta" style="--i:0;--x:3%;--color:var(--yellow)"><a href="#sisgerarq" data-terms="sistema c# csharp .net dotnet winforms windows desktop postgresql sql ef core ddd mvp arquitetura arquivo cadastro unico bayeux trabalho servidor publico"><span>SisGerArq</span></a></li>
-              <li class="pasta" style="--i:1;--x:34%;--color:var(--red);--on-color:#fff"><a href="#churrascator" data-terms="android kotlin jetpack compose room hilt offline pix churrasco aplicativo app celular testes"><span>Churrascator</span></a></li>
-              <li class="pasta" style="--i:2;--x:70%;--color:var(--blue);--on-color:#fff"><a href="#dev-skills" data-terms="ia inteligencia artificial claude code agentes python plugins skills tdd testes ddd arquitetura"><span>dev-skills</span></a></li>
+    <!-- Projeto novo: acrescente um item na lista do livro e a seção dele no main. Grupo novo: copie um .book. -->
+    <nav class="shelf" aria-label="Livros da estante">
+      <div class="book" style="--cover:var(--tomato);--cover-deep:var(--tomato-deep);--on-cover:#fff;--tall:1;--title:.111">
+        <div class="book-body">
+          <button class="spine" type="button" aria-expanded="false" aria-controls="book-systems"><span class="display">Sistemas</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+          <div class="page" id="book-systems" tabindex="-1">
+            <p class="display">Sistemas</p>
+            <p class="page-text">Um sistema para Windows, um aplicativo Android e regras para agentes de IA.</p>
+            <ul>
+              <li><a href="#sisgerarq">SisGerArq</a> <span>Windows, em C#</span></li>
+              <li><a href="#churrascator">Churrascator</a> <span>Android, em Kotlin</span></li>
+              <li><a href="#dev-skills">dev-skills</a> <span>Plugins para agentes de IA</span></li>
             </ul>
-            <i class="side side-left"></i><i class="side side-right"></i>
+            <button class="page-close" type="button">Fechar o livro</button>
           </div>
-        </div>
-
-        <div class="slot" style="--reach:.78">
-          <div class="gaveta" data-name="Estudos">
-            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-estudos"><span class="handle"></span><span class="label"><span>Estudos</span></span></button>
-            <ul class="pastas" id="gaveta-estudos">
-              <li class="pasta" style="--i:0;--x:3%;--color:var(--green);--on-color:#fff"><a href="#computacao" data-terms="ciencia da computacao ufpb graduacao faculdade curso estudos"><span>Computação</span></a></li>
-              <li class="pasta" style="--i:1;--x:42%;--color:var(--yellow)"><a href="#religioes" data-terms="religiao mestrado mestre graduacao ufpb estudos"><span>Ciências das Religiões</span></a></li>
-            </ul>
-            <i class="side side-left"></i><i class="side side-right"></i>
-          </div>
-        </div>
-
-        <div class="slot" style="--reach:.63">
-          <div class="gaveta" data-name="Fora do expediente">
-            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-fora"><span class="handle"></span><span class="label"><span>Fora do expediente</span></span></button>
-            <ul class="pastas" id="gaveta-fora">
-              <li class="pasta" style="--i:0;--x:3%;--color:var(--red);--on-color:#fff"><a href="#voz" data-terms="vocalista musica musico canto cantor"><span>Voz</span></a></li>
-              <li class="pasta" style="--i:1;--x:34%;--color:var(--blue);--on-color:#fff"><a href="#jogos" data-terms="games gamer jogador ia para jogos inteligencia artificial"><span>Jogos</span></a></li>
-            </ul>
-            <i class="side side-left"></i><i class="side side-right"></i>
-          </div>
-        </div>
-
-        <div class="slot" style="--reach:.53">
-          <div class="gaveta" data-name="Contato">
-            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-contato"><span class="handle"></span><span class="label"><span>Contato</span></span></button>
-            <ul class="pastas" id="gaveta-contato">
-              <li class="pasta" style="--i:0;--x:3%;--color:var(--yellow)"><a href="https://github.com/EvilLink" data-terms="contato evillink codigo perfil falar"><span>GitHub</span></a></li>
-            </ul>
-            <i class="side side-left"></i><i class="side side-right"></i>
+          <div class="cover" aria-hidden="true">
+            <div class="cover-outside"><span class="display">Sistemas</span></div>
+            <div class="cover-inside rays">
+              <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax slice" stroke="#430F2A" stroke-width="6" stroke-linejoin="round">
+                <path d="M0 0V16.500L4.200 12.900 6.900 19.200 9.600 18 6.900 11.900H12Z" transform="translate(120 246) rotate(-157.400) scale(8.400)" fill="#FFFAF8" stroke-width=".780"/>
+                <path d="M22 346L44 282 80 242 110 232 152 234 188 268 218 346Z" fill="#7C1638"/>
+                <path d="M80 242L102 272 84 346H22L44 282Z" fill="#A8345A"/>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
-    </nav>
 
-    <div class="floor"></div>
+      <div class="book" style="--cover:var(--mustard);--cover-deep:var(--mustard-deep);--on-cover:var(--wine);--tall:.93;--title:.115">
+        <div class="book-body">
+          <button class="spine" type="button" aria-expanded="false" aria-controls="book-studies"><span class="display">Estudos</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+          <div class="page" id="book-studies" tabindex="-1">
+            <p class="display">Estudos</p>
+            <p class="page-text">Duas áreas na mesma universidade, a UFPB.</p>
+            <ul>
+              <li><a href="#computacao">Computação</a> <span>Graduação, 7º período</span></li>
+              <li><a href="#religioes">Ciências das Religiões</a> <span>Graduação e mestrado</span></li>
+            </ul>
+            <button class="page-close" type="button">Fechar o livro</button>
+          </div>
+          <div class="cover" aria-hidden="true">
+            <div class="cover-outside"><span class="display">Estudos</span></div>
+            <div class="cover-inside">
+              <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMid slice" stroke="#430F2A" stroke-width="5">
+                <circle cx="120" cy="186" r="98" fill="#FAD27C" stroke="none"/>
+                <path d="M36 186L120 126 204 186Z" fill="#FFFAF8"/>
+                <path d="M54 186L120 142 186 186M74 186L120 157 166 186" fill="none" stroke-width="3"/>
+                <path d="M20 188L120 114 220 188" fill="none" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M20 188L120 114 220 188" fill="none" stroke="#12696B" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M44 202h27v86H44zM169 202h27v86h-27z" fill="#D93A26"/><path d="M85 202h27v86H85z" fill="#12696B"/><path d="M128 202h27v86h-27z" fill="#7C1638"/>
+                <path d="M44 218h27M85 218h27M128 218h27M169 218h27M44 272h27M85 272h27M128 272h27M169 272h27" stroke-width="4"/>
+                <path d="M34 188h172v15H34zM28 288h184v17H28zM14 305h212v22H14z" fill="#FFFAF8"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book" style="--cover:var(--teal);--cover-deep:var(--teal-deep);--on-cover:#fff;--tall:.97;--title:.085">
+        <div class="book-body">
+          <button class="spine" type="button" aria-expanded="false" aria-controls="book-off-hours"><span class="display">Fora do<br>expediente</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+          <div class="page" id="book-off-hours" tabindex="-1">
+            <p class="display">Fora do expediente</p>
+            <p class="page-text">O que eu faço quando não estou trabalhando: canto e jogo.</p>
+            <ul>
+              <li><a href="#voz">Voz</a> <span>Músico vocalista</span></li>
+              <li><a href="#jogos">Jogos</a> <span>Há mais de três décadas</span></li>
+            </ul>
+            <button class="page-close" type="button">Fechar o livro</button>
+          </div>
+          <div class="cover" aria-hidden="true">
+            <div class="cover-outside"><span class="display">Fora do<br>expediente</span></div>
+            <div class="cover-inside">
+              <svg viewBox="20 -30 560 793" preserveAspectRatio="xMidYMid slice" stroke="#430F2A" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M300 418C300 350 210 372 196 320S330 262 404 286 520 262 508 214" fill="none" stroke-width="32"/>
+                <path d="M300 418C300 350 210 372 196 320S330 262 404 286 520 262 508 214" fill="none" stroke="#FFFAF8" stroke-width="13"/>
+                <g transform="rotate(24 508 190)"><path d="M484 118h48l-9 108h-30z" fill="#FFFAF8"/><circle cx="508" cy="70" r="44" fill="#F4B03A"/><path d="M474 100h68v22h-68z" fill="#FFFAF8"/></g>
+                <path d="M170 410h260c74 0 118 46 118 106 0 58-40 98-92 98-36 0-58-18-80-44H224c-22 26-44 44-80 44-52 0-92-40-92-98 0-60 44-106 118-106z" fill="#FFFAF8"/>
+                <path d="M134 480h30v26h26v30h-26v26h-30v-26h-26v-30h26z" fill="#430F2A" stroke="none"/>
+                <path d="M252 522l32-15M314 522l32-15" stroke-width="17"/>
+                <circle cx="420" cy="542" r="25" fill="#D93A26" stroke-width="11"/><circle cx="474" cy="498" r="25" fill="#D93A26" stroke-width="11"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book" style="--cover:var(--plum);--cover-deep:var(--plum-deep);--on-cover:var(--wall);--tall:.9;--title:.109">
+        <div class="book-body">
+          <button class="spine" type="button" aria-expanded="false" aria-controls="book-contact"><span class="display">Contato</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+          <div class="page" id="book-contact" tabindex="-1">
+            <p class="display">Contato</p>
+            <p class="page-text">O que é público está no GitHub, e é por lá que a gente conversa.</p>
+            <ul>
+              <li><a href="https://github.com/EvilLink">GitHub</a> <span>github.com/EvilLink</span></li>
+            </ul>
+            <button class="page-close" type="button">Fechar o livro</button>
+          </div>
+          <div class="cover" aria-hidden="true">
+            <div class="cover-outside"><span class="display">Contato</span></div>
+            <div class="cover-inside">
+              <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax slice" stroke="#430F2A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M0 306h240v40H0z" fill="#560C26" stroke="none"/>
+                <path d="M113 232h15v84h-15zM88 312h65v13H88z" fill="#F6BDB6"/>
+                <path d="M46 214C34 132 68 84 120 84S206 132 194 214C192 230 182 238 168 238H72C58 238 48 230 46 214Z" fill="#F4B03A"/>
+                <path d="M66 210C56 144 84 104 120 104S184 144 174 210C173 220 166 224 158 224H82C74 224 67 220 66 210Z" fill="#A92817"/>
+                <rect x="96" y="142" width="58" height="72" rx="7" fill="#FFFAF8"/><path d="M106 152h38v13h-38z" fill="#12696B" stroke-width="4"/>
+                <path d="M111 178h.1M125 178h.1M139 178h.1M111 190h.1M125 190h.1M139 190h.1M111 202h.1M125 202h.1M139 202h.1" stroke-width="7.500"/>
+                <path d="M86 206c-14 8 4 14-4 22s-14 0-8 12" fill="none" stroke-width="4"/>
+                <path d="M80 150c-7 14-7 42 0 56" fill="none" stroke-width="15"/><path d="M80 150c-7 14-7 42 0 56" fill="none" stroke="#FFFAF8" stroke-width="6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="shelf-extras" viewBox="0 0 300 320" aria-hidden="true">
+        <g fill="#EFA79F"><path d="M0 70h30v250H0zM66 44h38v276H66zM140 96h26v224h-26z"/></g>
+        <g fill="#E9958C"><path d="M32 96h32v224H32zM106 78h32v242h-32z"/></g>
+        <path fill="#EFA79F" d="M168 112l28-5 34 210-28 3z"/>
+        <g fill="none" stroke="#12696B" stroke-linecap="round" stroke-linejoin="round"><path d="M262 262V150" stroke-width="26"/><path d="M262 222h-26v-30M262 200h25v-34" stroke-width="16"/></g>
+        <circle cx="262" cy="134" r="8" fill="#FFFAF8"/>
+        <path fill="#D93A26" d="M232 262h60l-8 58h-44z"/><path fill="#A92817" d="M228 254h68v16h-68z"/>
+      </svg>
+    </nav>
+    <div class="board shelf-board"></div>
   </header>
 
   <main>
-    <section class="folder" id="sisgerarq" style="--color:var(--yellow);--on-color:var(--ink)">
-      <div class="folder-top">
-        <h2 class="tab">SisGerArq</h2>
-        <a class="back" href="#top" aria-label="Voltar ao armário">Voltar<span class="back-rest"> ao armário</span></a>
-      </div>
-      <div class="cover"><div class="sheet">
+    <section class="volume" id="sisgerarq" style="--cover:var(--mustard);--on-cover:var(--wine)">
+      <h2 class="display volume-spine">SisGerArq</h2>
+      <div class="sheet">
         <div class="story">
           <p class="lead">O arquivo de papel que responde onde está cada documento</p>
           <p>Cada documento é escaneado, cadastrado e recebe um endereço: armário, gaveta e pasta. Quando uma pasta enche, o sistema indica a próxima e cria o que faltar.</p>
@@ -120,15 +193,13 @@
           </div>
           <p class="note">Versão simplificada da regra do sistema, com oito documentos por pasta.</p>
         </div>
-      </div></div>
+        <a class="back" href="#top">Voltar à estante</a>
+      </div>
     </section>
 
-    <section class="folder" id="churrascator" style="--color:var(--red);--on-color:#fff">
-      <div class="folder-top">
-        <h2 class="tab">Churrascator</h2>
-        <a class="back" href="#top" aria-label="Voltar ao armário">Voltar<span class="back-rest"> ao armário</span></a>
-      </div>
-      <div class="cover"><div class="sheet sheet-stacked">
+    <section class="volume" id="churrascator" style="--cover:var(--tomato);--on-cover:#fff">
+      <h2 class="display volume-spine">Churrascator</h2>
+      <div class="sheet sheet-stacked">
         <div class="story">
           <p class="lead">Quanto comprar, quanto custa e quanto cada um paga</p>
           <p>Aplicativo Android para organizar churrasco entre amigos, sem conta, sem internet e sem anúncio. Você diz quem vai e monta o cardápio. Ele calcula a compra, divide a conta e escreve o resumo para o grupo do WhatsApp.</p>
@@ -154,15 +225,13 @@
           <p class="receipt-status visually-hidden" role="status"></p>
           <p class="note">Mesmas fórmulas do aplicativo, com quatro dos 88 itens e preços de exemplo.</p>
         </form>
-      </div></div>
+        <a class="back" href="#top">Voltar à estante</a>
+      </div>
     </section>
 
-    <section class="folder" id="dev-skills" style="--color:var(--blue);--on-color:#fff">
-      <div class="folder-top">
-        <h2 class="tab">dev-skills</h2>
-        <a class="back" href="#top" aria-label="Voltar ao armário">Voltar<span class="back-rest"> ao armário</span></a>
-      </div>
-      <div class="cover"><div class="sheet">
+    <section class="volume" id="dev-skills" style="--cover:var(--teal);--on-cover:#fff">
+      <h2 class="display volume-spine">dev-skills</h2>
+      <div class="sheet">
         <div class="story">
           <p class="lead">As regras que os agentes de IA seguem nos meus projetos</p>
           <p>Três plugins para o Claude Code e outros agentes que leem SKILL.md. Cada um cuida de uma parte e funciona sozinho.</p>
@@ -182,42 +251,51 @@
             <dt>regras-de-tdd</dt>
             <dd>Lê o repositório e escreve nele as regras de teste daquele projeto.</dd>
           </dl>
-          <h3 id="install">Para instalar no Claude Code</h3>
+          <h3>Para instalar no Claude Code</h3>
           <div class="command">
             <code>claude plugin marketplace add <span>EvilLink/dev-skills</span></code>
             <button class="button" type="button" data-copy>Copiar</button>
           </div>
         </div>
-      </div></div>
+        <a class="back" href="#top">Voltar à estante</a>
+      </div>
     </section>
 
+    <!-- Pilha de livros deitados: a lombada de cada um é a própria faixa. -->
     <div class="pile">
-      <section class="strip" id="computacao" style="--color:var(--green);--on-color:#fff;--x:var(--tab-offset)">
-        <h2 class="tab">Computação</h2>
+      <section class="lying-book" id="computacao" style="--cover:var(--teal);--on-cover:#fff;--from:3%;--to:5%">
+        <h2 class="display">Computação</h2>
         <p>Estou no 7º período de Ciência da Computação na UFPB. O foco é C# e IA para jogos.</p>
       </section>
-      <section class="strip" id="religioes" style="--color:var(--yellow);--on-color:var(--ink);--x:26%">
-        <h2 class="tab">Ciências das Religiões</h2>
+      <section class="lying-book" id="religioes" style="--cover:var(--mustard);--on-cover:var(--wine);--from:0%;--to:2%">
+        <h2 class="display">Ciências das Religiões</h2>
         <p>Sou graduado e mestre em Ciências das Religiões, também pela UFPB.</p>
       </section>
-      <section class="strip" id="voz" style="--color:var(--red);--on-color:#fff;--x:8%">
-        <h2 class="tab">Voz</h2>
+      <section class="lying-book" id="voz" style="--cover:var(--tomato);--on-cover:#fff;--from:5%;--to:0%">
+        <h2 class="display">Voz</h2>
         <p>Sou músico, e o meu instrumento é a voz.</p>
       </section>
-      <section class="strip" id="jogos" style="--color:var(--blue);--on-color:#fff;--x:44%">
-        <h2 class="tab">Jogos</h2>
+      <section class="lying-book" id="jogos" style="--cover:var(--plum);--on-cover:#fff;--from:1%;--to:3%">
+        <h2 class="display">Jogos</h2>
         <p>Jogo há mais de três décadas. Hoje estudo também o outro lado da tela: a IA que controla os personagens.</p>
       </section>
     </div>
+    <div class="board"></div>
   </main>
 
-  <footer class="exit" id="contato">
-    <p class="exit-text">O que é público está no GitHub, e é por lá que a gente conversa.</p>
-    <a class="exit-link" href="https://github.com/EvilLink">
-      <span class="exit-name"><span class="cut">EvilLink</span></span>
-      <span class="exit-url">Abrir github.com/EvilLink</span>
-    </a>
-    <div class="floor"></div>
+  <footer class="mirror" id="contato">
+    <h2 class="visually-hidden">Contato</h2>
+    <div class="mirror-half mirror-top">
+      <p class="about-bruno">Bruno é servidor público em Bayeux há 12 anos, mestre em Ciências das Religiões e vocalista.</p>
+      <p class="about-evillink">EvilLink escreve C# e Kotlin, estuda IA para jogos e joga há mais de três décadas.</p>
+      <button class="mirror-flip" type="button">Ver o avesso</button>
+    </div>
+    <div class="mirror-letters" aria-hidden="true"></div>
+    <div class="mirror-half mirror-bottom">
+      <p class="about-bruno">Bruno é servidor público em Bayeux há 12 anos, mestre em Ciências das Religiões e vocalista.</p>
+      <p class="about-evillink">EvilLink escreve C# e Kotlin, estuda IA para jogos e joga há mais de três décadas.</p>
+      <a class="mirror-link" href="https://github.com/EvilLink">Abrir github.com/EvilLink</a>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#2B7766"/>
-  <path d="M7 8h9l2 3h7v8H7z" fill="#F5C139"/>
-  <rect x="4" y="14" width="24" height="12" rx="1.5" fill="#CDD6D6"/>
-  <rect x="11" y="18" width="10" height="3.5" rx="1.75" fill="#5D6E73"/>
+  <!-- O selo das lombadas: B em pé e E espelhado, dos nomes Brunnett e EvilLink. -->
+  <path d="M0 0h32v16H0z" fill="#F6BDB6"/>
+  <path d="M0 16h32v16H0z" fill="#430F2A"/>
+  <path d="M8 3h11.500a4 4 0 0 1 2.600 7 3.800 3.800 0 0 1-1.600 6H8zm5 3.200v1.900h4.600a.95.95 0 0 0 0-1.900zm0 4.900v1.900h5.100a.95.95 0 0 0 0-1.900z" fill="#430F2A" fill-rule="evenodd"/>
+  <path d="M8 16h16v3.300H13v1.700h9.500v3H13v1.700h11V29H8z" fill="#F6BDB6"/>
 </svg>

@@ -1,30 +1,25 @@
-/* A sala do arquivo: parede de repartição pintada pela metade, piso de granilite e armário de aço. */
+/* Uma estante: o nome fica em pé na prateleira de cima, e cada livro da de baixo é um grupo que se abre. */
 
 :root {
-  --wall: #EFF4EF;
-  --green: #2B7766;
-  --green-deep: #1D5548;
-  --baseboard: #22433B;
-  --steel: #CDD6D6;
-  --steel-mid: #A3B1B4;
-  --steel-dark: #5D6E73;
-  --hollow: #25343A;
-  --ink: #14211E;
-  --ink-soft: #4B5D58;
-  --yellow: #F5C139;
-  --red: #C93F29;
-  --blue: #2F62B5;
-  --slide: cubic-bezier(.2, .85, .2, 1);
+  --wall: #F6BDB6;
+  --wine: #430F2A;
+  --wine-soft: #7A3F56;
+  --paper: #FFFAF8;
+  --tomato: #D93A26;
+  --tomato-deep: #A92817;
+  --mustard: #F4B03A;
+  --mustard-deep: #CC8717;
+  --teal: #12696B;
+  --teal-deep: #0B4B4D;
+  --plum: #7C1638;
+  --plum-deep: #560C26;
+  --quiet: #F9D9D4;
+  --quiet-deep: #F2BFB7;
+  --ease: cubic-bezier(.4, .1, .2, 1);
 
-  /* Margem lateral única: abertura, pastas e saída começam na mesma linha. */
+  /* Margem lateral única: estante, livros e fim da página começam na mesma linha. */
   --gutter: max(5vw, calc((100vw - 96rem) / 2));
-  --tab-offset: min(3.2vw, 2.6rem);
-
-  /* Onde a linha da tinta corta as letras: metade da altura das maiúsculas da Archivo com line-height .86. */
-  --cut: .421em;
-
-  /* Respiro que a Archivo deixa à esquerda do B e do E: descontado, a haste encosta na margem. */
-  --bearing: -.08em;
+  --content: calc(100vw - 2 * var(--gutter));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -38,8 +33,8 @@ html {
 body {
   margin: 0;
   background: var(--wall);
-  color: var(--ink);
-  font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif;
+  color: var(--wine);
+  font: 400 1.0625rem/1.55 Rubik, system-ui, sans-serif;
 }
 
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
@@ -47,9 +42,16 @@ ul { list-style: none; }
 a { color: inherit; text-underline-offset: .2em; }
 button, input { font: inherit; color: inherit; }
 
+.display {
+  font-family: "Rubik Mono One", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
 /* Anel duplo: o branco aparece sobre as cores, o escuro aparece sobre o branco. */
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--wine);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #fff;
 }
@@ -74,284 +76,233 @@ button, input { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-/* Letras cortadas pela linha da tinta */
-.cut {
-  background: linear-gradient(var(--green) 0 var(--cut), var(--wall) 0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.board { height: 14px; background: var(--wine); }
 
-.floor {
-  height: clamp(4.2rem, 11.5svh, 7rem);
-  border-top: 14px solid var(--baseboard);
-  background: url("assets/granilite.svg");
-}
+/* ---------- Estante ---------- */
 
-/* ---------- Sala ---------- */
-
-.room {
-  --name-size: clamp(3.5rem, 9.1vw, 10.4rem);
-  --name-top: clamp(3.25rem, 10svh, 7.5rem);
-  --paint-line: calc(var(--name-top) + var(--name-size) * 1.281);
-  --armario-width: clamp(20rem, 33vw, 34rem);
-  --gaveta-height: clamp(6.1rem, 15.4svh, 10rem);
-  --pasta-text: clamp(.84rem, calc(var(--armario-width) * .0355), 1.1rem);
-  --depth-base: 262px;
-
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip;
-  min-height: max(100svh, 45rem);
-  padding: var(--name-top) var(--gutter) 0;
+.bookcase {
   display: grid;
-  grid-template: auto 1fr / minmax(0, 1fr) var(--armario-width);
-  column-gap: 5vw;
-  background: linear-gradient(
-    var(--wall) 0 var(--paint-line),
-    var(--green-deep) 0 calc(var(--paint-line) + 5px),
-    var(--green) 0
-  );
+  grid-template: auto auto 1fr auto auto / minmax(0, 1fr);
+  min-height: max(100svh, 42rem);
+  padding-top: clamp(1.4rem, 5svh, 3.6rem);
+  overflow-x: clip;
 }
-.room .floor { position: absolute; inset: auto 0 0; z-index: -1; }
 
+/* As letras não têm perna para baixo: descontada a sobra da linha, elas ficam em pé na tábua.
+   O recuo de .082em é o respiro que a fonte deixa antes do B. */
 .name {
-  margin-left: var(--bearing);
-  font-size: var(--name-size);
-  font-weight: 800;
-  font-stretch: 118%;
-  line-height: .86;
-  letter-spacing: -.035em;
+  margin: 0 var(--gutter) -.1575em calc(var(--gutter) - .082em);
+  font-size: calc(var(--content) * .0918);
   white-space: nowrap;
-  color: var(--green);
+  word-spacing: -.3em;
 }
-.name span { display: block; }
 
 .intro {
-  max-width: 35rem;
-  padding: clamp(1.6rem, 3.4svh, 2.6rem) 0 clamp(7rem, 16svh, 10rem);
-  color: #fff;
-}
-.intro > p {
-  font-size: clamp(1.15rem, 1.55vw, 1.5rem);
-  line-height: 1.42;
+  max-width: 48rem;
+  margin: clamp(1.2rem, 3.4svh, 2.2rem) var(--gutter);
+  font-size: clamp(1.1rem, 1.45vw, 1.4rem);
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
-.search {
-  display: grid;
-  gap: .5rem;
-  max-width: 27rem;
-  margin-top: clamp(1.3rem, 3svh, 2.2rem);
+/* --h: altura do livro. --d: largura da página. --t: espessura da lombada. */
+.shelf {
+  --h: clamp(22rem, min(48svh, 30vw), 32rem);
+  --d: calc(var(--h) * .7);
+  --t: calc(var(--h) * .225);
+  position: relative;
+  display: flex;
+  align-items: end;
+  gap: .3rem;
+  margin-inline: var(--gutter);
 }
-.search label { font-weight: 600; }
-.search input {
+.shelf-extras {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: calc(var(--h) * .74);
+}
+.shelf-board { margin-bottom: clamp(1.5rem, 6svh, 3.6rem); }
+
+.book { height: calc(var(--h) * var(--tall)); }
+
+.spine {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
   width: 100%;
-  height: 3.4rem;
-  padding: 0 1.1rem;
+  height: 100%;
+  padding: calc(var(--h) * .075) 0 calc(var(--h) * .055);
+  border: 0;
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--on-cover) 0 0) 0 4% / 100% 3px no-repeat,
+    linear-gradient(var(--on-cover) 0 0) 0 96.500% / 100% 3px no-repeat,
+    linear-gradient(90deg, var(--cover-deep) 0 7px, var(--cover) 0 calc(100% - 7px), var(--cover-deep) 0);
+  color: var(--on-cover);
+  cursor: pointer;
+}
+.spine .display {
+  writing-mode: vertical-rl;
+  font-size: calc(var(--h) * var(--title));
+  line-height: .95;
+  text-align: start;
+  white-space: nowrap;
+}
+.imprint { width: calc(var(--h) * .055); height: calc(var(--h) * .11); }
+symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle; }
+.spine:focus-visible { outline-offset: -8px; box-shadow: inset 0 0 0 5px #fff; }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--d) * .07) calc(var(--d) * .08);
+  border: solid var(--cover-deep);
+  border-width: 7px 7px 7px 0;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(90deg, rgb(67 15 42 / .2), transparent 9%) var(--paper);
+}
+.page .display { font-size: clamp(1.05rem, calc(var(--d) * .078), 1.7rem); }
+.page-text { margin-top: .7rem; font-size: clamp(.9rem, calc(var(--d) * .053), 1.1rem); line-height: 1.4; }
+.page ul { display: grid; gap: calc(var(--d) * .035); margin-block: calc(var(--d) * .055) .7rem; }
+.page li a { font-weight: 700; font-size: clamp(1.05rem, calc(var(--d) * .07), 1.45rem); line-height: 1.15; }
+.page li a:hover { text-decoration-thickness: .16em; }
+.page li span { display: block; color: var(--wine-soft); font-size: clamp(.85rem, calc(var(--d) * .049), 1rem); line-height: 1.35; }
+.page-close {
+  align-self: start;
+  margin-top: auto;
+  padding: .45rem .9rem;
   border: 0;
   border-radius: 3px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 1.15rem;
+  background: var(--quiet);
+  font-weight: 600;
+  font-size: .95rem;
+  cursor: pointer;
 }
-.search input::placeholder { color: #5C6D68; opacity: 1; }
-.results { min-height: 1.7rem; font-weight: 500; }
-.results p + p { margin-top: .15rem; }
-.results a { font-weight: 700; }
+.page-close:hover { background: var(--quiet-deep); }
 
-/* ---------- Armário ---------- */
-
-/* O ponto de vista fica acima do móvel: por isso as pastas aparecem quando a gaveta sai. */
-.stage {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: end;
-  position: relative;
-  z-index: 1;
-  margin-bottom: clamp(1.2rem, 4.4svh, 2.6rem);
-  perspective: 1500px;
-  perspective-origin: 50% -22%;
+.cover-outside, .cover-inside {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: var(--cover);
 }
-.stage::after {
+.cover-outside {
+  padding: 12% 10%;
+  border-radius: 0 5px 5px 0;
+  box-shadow: inset 0 0 0 7px var(--cover-deep);
+  color: var(--on-cover);
+}
+.cover-outside .display { display: block; font-size: calc(var(--d) * var(--title)); }
+.cover-inside {
+  border: solid var(--cover-deep);
+  border-width: 7px 0 7px 7px;
+  border-radius: 5px 0 0 5px;
+  transform: rotateY(180deg);
+  cursor: pointer;
+}
+.cover-inside svg { display: block; width: 100%; height: 100%; }
+.cover-inside::after {
   content: "";
   position: absolute;
-  inset: auto -9% -13px -2%;
-  z-index: -1;
-  height: 26px;
-  background: rgb(20 33 30 / .34);
-  clip-path: polygon(0 30%, 92% 30%, 100% 100%, 3% 100%);
+  inset: 0 0 0 91%;
+  background: linear-gradient(270deg, rgb(67 15 42 / .3), transparent);
+}
+.rays { background: repeating-conic-gradient(from -6deg at 50% 69%, #E5563F 0 12deg, var(--tomato) 0 24deg); }
+
+/* Em tela larga, o livro gira para fora e abre no lugar, e os vizinhos abrem espaço.
+   Só transform muda: nada é recalculado durante o movimento, e a placa de vídeo faz tudo. */
+@media (min-width: 901px) {
+  /* O ponto de vista fica à direita dos livros, para a capa aparecer de lado e nunca de quina. */
+  .shelf { perspective: 2200px; perspective-origin: 108% 32%; }
+  .book, .book-body, .cover { transform-style: preserve-3d; will-change: transform; }
+
+  .book {
+    position: relative;
+    z-index: 0;
+    flex: none;
+    width: var(--t);
+    transform: translate3d(0, 0, 0);
+    transition: transform .8s var(--ease), z-index 0s .7s;
+  }
+  .book.is-open {
+    z-index: 1;
+    transform: translate3d(calc(var(--d) - var(--t)), 0, 0);
+    transition: transform .8s var(--ease), z-index 0s;
+  }
+  .book.is-open ~ .book { transform: translate3d(calc(2 * var(--d) - var(--t)), 0, 0); }
+
+  /* O eixo é a dobra da capa: a borda direita da lombada. */
+  .book-body {
+    position: absolute;
+    inset: 0;
+    transform-origin: 100% 50%;
+    transform: translateZ(0) rotateY(0deg);
+    transition: transform .7s .1s var(--ease);
+  }
+  .is-open .book-body { transform: translateZ(0) rotateY(-90deg); transition-delay: 0s; }
+
+  /* Com o livro aberto a lombada fica de quina: escondida, ela sai também da ordem do Tab. */
+  .is-open .spine { visibility: hidden; transition: visibility 0s .7s; }
+
+  .page, .cover {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: var(--d);
+    height: 100%;
+    transform-origin: 0 50%;
+  }
+  .page { transform: rotateY(90deg); }
+  .cover { transform: rotateY(90deg) translateZ(1px); transition: transform .6s var(--ease); }
+  .is-open .cover { transform: rotateY(-90deg) translateZ(1px); transition: transform .85s .12s var(--ease); }
+
+  .shelf-extras { display: none; }
 }
 
-.armario {
-  position: relative;
+/* A área sensível é o .book, que fica parado: a lombada se mexe sem fugir do ponteiro. */
+@media (min-width: 901px) and (hover: hover) {
+  .book:not(.is-open):hover .book-body {
+    transform: translateZ(2.2rem) rotateY(-16deg);
+    transition: transform .35s var(--ease);
+  }
+}
+@media (min-width: 1240px) { .shelf-extras { display: block; } }
+
+/* ---------- Projetos: um livro aberto para cada ---------- */
+
+main { padding-top: clamp(3.5rem, 8vw, 7rem); }
+
+.volume {
   display: grid;
-  gap: 9px;
-  padding: 13px 13px 24px;
-  background: var(--steel-mid);
-  transform-style: preserve-3d;
+  grid-template-columns: clamp(3.4rem, 7vw, 6.6rem) minmax(0, 1fr);
+  margin-inline: var(--gutter);
+  padding: .7rem 1.3rem 1.3rem 0;
+  border-radius: 10px 5px 5px 10px;
+  background: var(--cover);
+  scroll-margin-top: 1.5rem;
 }
-.armario-top {
-  position: absolute;
-  inset: auto 0 100%;
-  height: 250px;
-  background: #B9C5C6;
-  transform-origin: 50% 100%;
-  transform: rotateX(90deg);
-}
-
-/* --reach: quanto a gaveta sai. As de baixo são vistas mais de cima e precisam sair menos. */
-.slot {
-  --depth: calc(var(--depth-base) * var(--reach));
-  position: relative;
-  height: var(--gaveta-height);
-  background: var(--hollow);
-  transform-style: preserve-3d;
-}
-.gaveta {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transition: transform .8s var(--slide);
-}
-.gaveta.is-open { transform: translateZ(var(--depth)); }
-
-.front {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  display: grid;
-  place-content: end center;
-  justify-items: center;
-  gap: .8rem;
-  padding: 0 0 1.15rem;
-  border: 0;
-  border-radius: 2px;
-  background: var(--steel);
-  box-shadow: inset 0 3px 0 #E6ECEB, inset 0 -4px 0 #A2B0B3;
-  cursor: pointer;
-  transform: translateZ(1px);
-}
-.front:focus-visible {
-  outline-offset: -9px;
-  box-shadow: inset 0 0 0 6px #fff;
-}
-.handle {
-  width: 6.6rem;
-  height: .95rem;
-  border-radius: 2px 2px 12px 12px;
-  background: var(--steel-dark);
-  transition: background-color .2s;
-}
-.front:hover .handle { background: var(--ink); }
-.label {
-  padding: 5px;
-  border-radius: 3px;
-  background: var(--steel-dark);
-}
-.label span {
-  display: block;
-  min-width: 11.5em;
-  padding: .2em 1em .24em;
-  background: #fff;
-  font-size: 1.13rem;
-  font-weight: 600;
-  white-space: nowrap;
+.volume + .volume { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.volume-spine {
+  justify-self: center;
+  padding-top: clamp(1.2rem, 3vw, 2.8rem);
+  writing-mode: vertical-rl;
+  color: var(--on-cover);
+  font-size: clamp(1.5rem, 3.5vw, 3.4rem);
 }
 
-.side {
-  position: absolute;
-  top: 10px;
-  bottom: 6px;
-  width: var(--depth);
-  background: #87979B;
-}
-.side-left { left: 1px; transform-origin: 0 50%; transform: rotateY(90deg); }
-.side-right { right: 1px; transform-origin: 100% 50%; transform: rotateY(-90deg); }
-
-.pastas {
-  position: absolute;
-  inset: 0;
-  visibility: hidden;
-  transform-style: preserve-3d;
-  transition: visibility 0s .7s;
-}
-.is-open .pastas { visibility: visible; transition-delay: 0s; }
-
-.pasta {
-  position: absolute;
-  inset: 2px 3% 8px;
-  transform: translateZ(calc(var(--depth) * (var(--i) * -.27 - .14)));
-  translate: 0 34px;
-  transition: translate .45s var(--slide);
-}
-.is-open .pasta { translate: 0 0; }
-.is-open .pasta:is(:hover, :focus-within, .is-found) { translate: 0 -20px; }
-.pasta a {
-  position: absolute;
-  inset: 0;
-  border-radius: 3px 3px 0 0;
-  background: var(--color);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / .35);
-  color: var(--on-color, var(--ink));
-  text-decoration: none;
-}
-.pasta span {
-  position: absolute;
-  bottom: calc(100% - 1px);
-  left: var(--x);
-  padding: .28em .8em .3em;
-  border-radius: 6px 6px 0 0;
-  background: var(--color);
-  font-size: var(--pasta-text);
-  font-weight: 650;
-  font-stretch: 88%;
-  white-space: nowrap;
-}
-.pasta a:focus-visible { outline: 0; box-shadow: none; }
-.pasta a:focus-visible span { outline: 3px solid #fff; outline-offset: -5px; text-decoration: underline; }
-
-/* ---------- Pastas abertas ---------- */
-
-main { padding: clamp(4rem, 9vw, 8rem) var(--gutter) clamp(5rem, 9vw, 8rem); }
-
-.folder { scroll-margin-top: 2rem; }
-.folder + .folder { margin-top: clamp(4rem, 8vw, 7rem); }
-.folder-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 1rem;
-  padding-left: var(--tab-offset);
-}
-.back { padding-bottom: .55rem; font-weight: 600; white-space: nowrap; }
-
-.tab {
-  padding: .5rem 2rem .35rem 1.4rem;
-  border-radius: 10px 10px 0 0;
-  background: var(--color);
-  color: var(--on-color);
-  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
-  font-weight: 750;
-  font-stretch: 108%;
-  line-height: 1.15;
-  letter-spacing: -.015em;
-}
-
-.cover {
-  padding: clamp(.7rem, 2vw, 1.7rem);
-  border-radius: 4px;
-  background: var(--color);
-}
+/* As sombras empilhadas são o miolo do livro, visto pela borda. */
 .sheet {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(2.5rem, 5.5vw, 5.5rem);
-  padding: clamp(1.25rem, 5vw, 4.4rem);
-  background: #fff;
+  padding: clamp(1.25rem, 4.6vw, 4.2rem);
+  background: linear-gradient(90deg, rgb(67 15 42 / .14), transparent 2.5%) var(--paper);
+  box-shadow: 3px 3px 0 #E6C5BE, 6px 6px 0 var(--paper), 9px 9px 0 #E6C5BE;
 }
-.folder:target .sheet { animation: settle .6s var(--slide); }
-@keyframes settle { from { transform: translateY(1.5rem); } }
+.back { grid-column: 1 / -1; justify-self: end; margin-top: -1.4rem; font-weight: 600; }
 
 /* A ficha técnica desce até a base da folha e fecha na mesma altura da demonstração ao lado. */
 .story { display: flex; flex-direction: column; }
@@ -373,7 +324,7 @@ main { padding: clamp(4rem, 9vw, 8rem) var(--gutter) clamp(5rem, 9vw, 8rem); }
   margin-top: auto;
   padding-top: 2rem;
 }
-.facts dt { color: var(--ink-soft); }
+.facts dt { color: var(--wine-soft); }
 .facts dd { font-weight: 600; overflow-wrap: anywhere; }
 
 .demo {
@@ -382,7 +333,8 @@ main { padding: clamp(4rem, 9vw, 8rem) var(--gutter) clamp(5rem, 9vw, 8rem); }
   align-content: start;
   gap: 1.1rem;
 }
-html:not(.js) :is(.search, .demo) { display: none; }
+html:not(.js) :is(.demo, .mirror-flip) { display: none; }
+
 /* Variante para demonstração alta: ela desce para baixo do texto, e as duas partes usam a largura toda. */
 @media (min-width: 901px) {
   .sheet-stacked { grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 4.6vw, 4.6rem); }
@@ -398,29 +350,29 @@ html:not(.js) :is(.search, .demo) { display: none; }
 }
 
 .sheet h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
-.note { max-width: 34rem; color: var(--ink-soft); font-size: .98rem; }
+.note { max-width: 34rem; color: var(--wine-soft); font-size: .98rem; }
 
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .button {
   padding: .8rem 1.25rem;
   border: 0;
   border-radius: 3px;
-  background: var(--green);
+  background: var(--plum);
   color: #fff;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
 }
-.button:hover { background: var(--green-deep); }
-.button-quiet { background: #DCE7E2; color: var(--ink); }
-.button-quiet:hover { background: #C4D5CE; }
+.button:hover { background: var(--wine); }
+.button-quiet { background: var(--quiet); color: var(--wine); }
+.button-quiet:hover { background: var(--quiet-deep); }
 
-/* SisGerArq: simulação do endereço */
+/* SisGerArq: simulação do endereço. O armário de aço mora só aqui. */
 .storage-armario {
   display: grid;
   gap: 7px;
   padding: 10px;
   border-radius: 2px;
-  background: var(--steel-mid);
+  background: #A3B1B4;
 }
 .storage-gaveta {
   display: grid;
@@ -428,7 +380,7 @@ html:not(.js) :is(.search, .demo) { display: none; }
   gap: 6px;
   height: 4.4rem;
   padding: 9px 9px 0;
-  background: var(--hollow);
+  background: #25343A;
 }
 .storage-pasta {
   position: relative;
@@ -440,10 +392,10 @@ html:not(.js) :is(.search, .demo) { display: none; }
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--yellow);
+  background: var(--mustard);
   transform: scaleY(var(--fill, 0));
   transform-origin: 50% 100%;
-  transition: transform .35s var(--slide);
+  transition: transform .35s var(--ease);
 }
 .storage-pasta.is-current { outline: 3px solid #fff; }
 .address { font-size: clamp(1.15rem, 4.6vw, 1.4rem); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
@@ -455,7 +407,7 @@ html:not(.js) :is(.search, .demo) { display: none; }
   gap: 1rem;
   align-items: center;
   padding: .4rem 0;
-  border-bottom: 1px solid #D5DEDA;
+  border-bottom: 1px solid var(--quiet-deep);
 }
 .stepper-control { display: grid; grid-template-columns: 2.75rem 3.2rem 2.75rem; }
 .stepper input {
@@ -475,13 +427,13 @@ html:not(.js) :is(.search, .demo) { display: none; }
   padding: 0;
   border: 0;
   border-radius: 3px;
-  background: #DCE7E2;
+  background: var(--quiet);
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
 }
-.stepper button:hover { background: #C4D5CE; }
+.stepper button:hover { background: var(--quiet-deep); }
 
 .receipt {
   padding: 1.4rem clamp(1rem, 4vw, 1.5rem) 2rem;
@@ -501,7 +453,7 @@ html:not(.js) :is(.search, .demo) { display: none; }
 .receipt th, .receipt td { padding-block: .16rem; vertical-align: baseline; }
 .receipt table + table { margin-top: 1.1rem; }
 .receipt .total {
-  background: repeating-linear-gradient(90deg, var(--ink-soft) 0 7px, transparent 7px 12px) 0 .4rem / 100% 2px no-repeat;
+  background: repeating-linear-gradient(90deg, var(--wine-soft) 0 7px, transparent 7px 12px) 0 .4rem / 100% 2px no-repeat;
 }
 .receipt .total > * { padding-top: .85rem; font-weight: 700; }
 
@@ -521,102 +473,171 @@ html:not(.js) :is(.search, .demo) { display: none; }
   flex: 1 1 18rem;
   padding: .85rem 1rem;
   border-radius: 3px;
-  background: #E6EDEA;
+  background: #FBE6E2;
   font-size: .95rem;
 }
 .command code span { white-space: nowrap; }
 .command .button { min-width: 7rem; }
 
-/* ---------- Pilha de pastas: estudos e fora do expediente ---------- */
+/* ---------- Pilha de livros deitados ---------- */
 
-.pile { margin-top: clamp(7rem, 12vw, 11rem); }
-.strip {
-  position: relative;
-  padding: clamp(1.8rem, 3.6vw, 3.2rem) clamp(1.4rem, 5vw, 4.4rem) clamp(5rem, 8.5vw, 7.6rem);
-  border-radius: 4px 4px 0 0;
-  background: var(--color);
-  color: var(--on-color);
-  scroll-margin-top: 6rem;
+.pile { margin: clamp(4rem, 9vw, 8rem) var(--gutter) 0; }
+.lying-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1rem 4vw;
+  align-items: center;
+  min-height: clamp(7rem, 12vw, 11rem);
+  margin: 0 var(--to) 0 var(--from);
+  padding: 1.6rem clamp(2.4rem, 5.5vw, 5.4rem);
+  border-radius: 8px;
+  /* As duas nervuras em cada ponta são as mesmas das lombadas em pé. */
+  background:
+    linear-gradient(var(--on-cover) 0 0) 1.1rem 0 / 3px 100% no-repeat,
+    linear-gradient(var(--on-cover) 0 0) calc(100% - 1.1rem) 0 / 3px 100% no-repeat,
+    var(--cover);
+  color: var(--on-cover);
+  scroll-margin-top: 2rem;
 }
-.strip:last-child { padding-bottom: clamp(2.4rem, 5vw, 4.4rem); border-radius: 4px; }
-.strip + .strip { margin-top: -4px; }
-.strip .tab { position: absolute; bottom: calc(100% - 4px); left: var(--x); white-space: nowrap; }
-.strip p {
-  max-width: 30em;
-  font-size: clamp(1.35rem, 2.5vw, 2.3rem);
-  font-weight: 550;
-  line-height: 1.24;
-  letter-spacing: -.012em;
+.lying-book + .lying-book { margin-top: 4px; }
+.lying-book .display { font-size: clamp(1.15rem, 2.5vw, 2.5rem); }
+.lying-book p {
+  font-size: clamp(1.1rem, 1.75vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.32;
   text-wrap: pretty;
 }
 
-/* ---------- Saída ---------- */
+/* ---------- Fim: BRUNNETT e EVILLINK se invertem ---------- */
 
-.exit { overflow-x: clip; }
-.exit-text {
-  padding: 0 var(--gutter) clamp(1.6rem, 3vw, 2.6rem);
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  font-weight: 550;
-  line-height: 1.35;
-  text-wrap: balance;
+.mirror {
+  --top: var(--wall);
+  --bottom: var(--wine);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  min-height: min(100svh, 54rem);
 }
-.exit-link { display: block; background: var(--green); color: #fff; text-decoration: none; }
-.exit-name {
-  display: block;
-  padding: 0 var(--gutter);
-  background: linear-gradient(var(--wall) 0 var(--cut), var(--green-deep) 0 calc(var(--cut) + 5px), var(--green) 0);
-  /* O nome ocupa a largura inteira entre as margens. */
-  font-size: calc((100vw - 2 * var(--gutter)) * .2375);
-  font-weight: 800;
-  font-stretch: 118%;
-  line-height: .86;
-  letter-spacing: -.035em;
-  white-space: nowrap;
+.mirror.is-flipped { --top: var(--wine); --bottom: var(--wall); }
+.mirror::before, .mirror::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  height: 50%;
+  transition: background-color .7s .15s;
 }
-.exit-name .cut { display: block; margin-left: var(--bearing); }
-.exit-url {
+.mirror::before { top: 0; background-color: var(--top); }
+.mirror::after { bottom: 0; background-color: var(--bottom); }
+
+.mirror-half { display: grid; gap: 1.3rem; padding: clamp(1.8rem, 6svh, 3.8rem) var(--gutter); transition: color .5s .2s; }
+.mirror-top { align-content: start; justify-items: start; color: var(--bottom); }
+.mirror-bottom { align-content: end; justify-items: end; color: var(--top); }
+.mirror p { max-width: 27em; font-size: clamp(1.1rem, 1.5vw, 1.45rem); font-weight: 500; line-height: 1.42; text-wrap: pretty; }
+
+/* Cada nome fica do lado dele, e os dois trocam de lugar quando a página vira. */
+.mirror-top .about-evillink, .mirror-bottom .about-bruno,
+.is-flipped .mirror-top .about-bruno, .is-flipped .mirror-bottom .about-evillink { display: none; }
+.is-flipped .mirror-top .about-evillink, .is-flipped .mirror-bottom .about-bruno { display: block; }
+
+.mirror-letters {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  padding: 0 calc(var(--gutter) - var(--content) * .0078) 0 calc(var(--gutter) - var(--content) * .0151);
+  cursor: default;
+}
+.mirror-pair {
   display: block;
-  padding: clamp(1.4rem, 3vw, 2.6rem) var(--gutter) clamp(2.4rem, 5vw, 4.4rem);
-  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: perspective(900px) rotateX(var(--turn, 0deg));
+  transition: transform .75s cubic-bezier(.3, .9, .25, 1) var(--wave, 0ms);
+}
+.mirror-pair text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle; }
+.is-flipped .mirror-pair { --turn: 180deg; }
+.mirror-pair.is-turned { --turn: 180deg; transition-delay: 0ms; }
+.is-flipped .mirror-pair.is-turned { --turn: 0deg; }
+
+.mirror-flip {
+  padding: .85rem 1.4rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--bottom);
+  color: var(--top);
   font-weight: 600;
-  text-decoration: underline;
+  cursor: pointer;
+  transition: background-color .5s .2s, color .5s .2s;
 }
-.exit-link:hover .exit-url { text-decoration-thickness: .16em; }
-.exit-link:focus-visible { outline: 0; box-shadow: none; }
-.exit-link:focus-visible .exit-url { outline: 3px solid #fff; outline-offset: -10px; }
+.mirror-link { font-size: clamp(1.1rem, 1.5vw, 1.45rem); font-weight: 600; }
+.mirror-link:hover { text-decoration-thickness: .16em; }
 
 /* ---------- Telas menores ---------- */
 
+/* As lombadas ficam na prateleira, e o livro escolhido abre logo abaixo dela. */
 @media (max-width: 900px) {
-  .room {
-    --name-size: clamp(3rem, 18.2vw, 9rem);
-    --name-top: 2.6rem;
-    --gaveta-height: 6.5rem;
-    --pasta-text: clamp(.76rem, 3.7vw, .95rem);
-    --depth-base: 150px;
-    grid-template: auto / minmax(0, 1fr);
-    min-height: 0;
+  .bookcase { min-height: 0; }
+  .name { font-size: calc(var(--content) * .1575); white-space: normal; }
+
+  .shelf {
+    --h: clamp(12rem, 52vw, 19rem);
+    --spread: clamp(15.5rem, 58vw, 24rem);
+    --d: calc(var(--content) / 2);
+    --drop: calc(var(--h) + 14px + 1.4rem);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: calc(var(--spread) + 14px + 1.4rem);
   }
-  .handle { height: .8rem; }
-  .front { gap: .7rem; padding-bottom: 1rem; }
-  .intro { max-width: 38rem; padding-bottom: 4.4rem; }
-  .stage {
-    grid-area: auto;
-    width: min(100%, 25rem);
-    margin-inline: auto;
-    margin-bottom: 1.6rem;
-    perspective: 1100px;
-    perspective-origin: 50% -30%;
+  .shelf::after {
+    content: "";
+    position: absolute;
+    top: var(--h);
+    left: calc(-1 * var(--gutter));
+    width: 100vw;
+    height: 14px;
+    background: var(--wine);
   }
-  .stage::after { right: -4%; }
-  .pasta span { padding-inline: .7em; }
+  .shelf-extras, .shelf-board, .page-close { display: none; }
+
+  .book { align-self: end; }
+  .book-body { height: 100%; }
+  .spine { transition: translate .35s var(--ease); }
+  .is-open .spine { translate: 0 -.8rem; }
+
+  .page, .cover {
+    position: absolute;
+    top: var(--drop);
+    left: 50%;
+    width: 50%;
+    height: var(--spread);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s, visibility 0s .2s;
+  }
+  .page { padding: 1rem .9rem; }
+  .page .display { font-size: clamp(.8rem, 4.1vw, 1.5rem); }
+  .page ul { gap: clamp(.35rem, 2.4vw, .8rem); margin-block: clamp(.6rem, 3.4vw, 1.1rem) 0; }
+  .cover {
+    transform-style: preserve-3d;
+    transform-origin: 0 50%;
+    transform: perspective(1300px) rotateY(0deg);
+    transition: opacity .2s, visibility 0s .2s, transform 0s .2s;
+    will-change: transform;
+  }
+  .is-open :is(.page, .cover) { opacity: 1; visibility: visible; transition: opacity .2s; }
+  .is-open .cover { transform: perspective(1300px) rotateY(-180deg); transition: opacity .2s, transform .8s .1s var(--ease); }
+
   .sheet { grid-template-columns: minmax(0, 1fr); }
+  .lying-book { grid-template-columns: minmax(0, 1fr); align-content: center; }
 }
 
-@media (max-width: 560px) {
-  .tab { padding: .45rem 1.2rem .3rem 1rem; font-size: clamp(1.15rem, 5.6vw, 1.45rem); }
-  .strip .tab { left: min(var(--x), 8%); }
-  .back-rest { display: none; }
+/* No celular a lombada do projeto deita em cima da folha, e o texto ganha a largura dela. */
+@media (max-width: 600px) {
+  .page-text { display: none; }
+  .volume { grid-template-columns: minmax(0, 1fr); padding: 0 .9rem .9rem .3rem; }
+  .volume-spine { justify-self: start; padding: 1rem 1rem .8rem; writing-mode: horizontal-tb; font-size: clamp(1.3rem, 6.6vw, 1.8rem); }
   .facts { gap: .35rem 1rem; }
 }
 

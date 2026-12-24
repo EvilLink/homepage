@@ -9,67 +9,37 @@ function createElement(tag, props = {}, ...children) {
   return element;
 }
 
-/* ---------- Armário ---------- */
+/* ---------- Estante ---------- */
 
-const gavetas = findAll('.gaveta');
+const books = findAll('.book');
 let visitorMoved = false;
 
-// Só uma gaveta abre por vez, como nos armários de aço com trava.
-function openGaveta(target) {
-  for (const gaveta of gavetas) {
-    const isOpen = gaveta === target;
-    gaveta.classList.toggle('is-open', isOpen);
-    find('.pastas', gaveta).inert = !isOpen;
-    find('.front', gaveta).setAttribute('aria-expanded', String(isOpen));
+// Um livro aberto por vez. O movimento é todo do CSS; aqui só muda quem está aberto.
+function openBook(target) {
+  for (const book of books) {
+    const isOpen = book === target;
+    book.classList.toggle('is-open', isOpen);
+    find('.page', book).inert = !isOpen;
+    find('.spine', book).setAttribute('aria-expanded', String(isOpen));
   }
 }
 
-for (const gaveta of gavetas) {
-  find('.front', gaveta).addEventListener('click', () => {
+for (const book of books) {
+  book.addEventListener('click', event => {
+    if (event.target.closest('a')) return;
+    const isOpen = book.classList.contains('is-open');
+    if (isOpen && !event.target.closest('.spine, .page-close, .cover')) return;
+
     visitorMoved = true;
-    openGaveta(gaveta.classList.contains('is-open') ? null : gaveta);
+    openBook(isOpen ? null : book);
+    // Em tela larga a lombada some quando o livro gira: o foco segue para a página e, ao fechar, volta para ela.
+    find(isOpen ? '.spine' : '.page', book).focus({ preventScroll: true });
   });
 }
 
-// A primeira gaveta abre sozinha para mostrar que o armário é o menu.
-openGaveta(null);
-setTimeout(() => { if (!visitorMoved) openGaveta(gavetas[0]); }, 650);
-
-/* ---------- Busca ---------- */
-
-const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
-
-const pastas = findAll('.pasta a').map(link => ({
-  link,
-  name: link.textContent.trim(),
-  gaveta: link.closest('.gaveta'),
-  words: ` ${normalize(`${link.textContent} ${link.dataset.terms}`)}`,
-}));
-
-const queryInput = find('#query');
-const results = find('.results');
-let matches = [];
-
-function search() {
-  const query = normalize(queryInput.value);
-  matches = query ? pastas.filter(pasta => pasta.words.includes(` ${query}`)).slice(0, 3) : [];
-
-  for (const pasta of pastas) pasta.link.parentElement.classList.toggle('is-found', pasta === matches[0]);
-  if (matches.length) openGaveta(matches[0].gaveta);
-
-  if (query && !matches.length) {
-    results.replaceChildren(createElement('p', { textContent: 'Não está neste arquivo. Tente C#, Android ou mestrado.' }));
-    return;
-  }
-  results.replaceChildren(...matches.map(({ link, name, gaveta }) =>
-    createElement('p', {}, `Gaveta ${gaveta.dataset.name}, pasta `, createElement('a', { href: link.href, textContent: name }))));
-}
-
-queryInput.addEventListener('input', () => { visitorMoved = true; search(); });
-find('.search').addEventListener('submit', event => {
-  event.preventDefault();
-  matches[0]?.link.click();
-});
+// O primeiro livro abre sozinho para mostrar que a estante é o menu.
+openBook(null);
+setTimeout(() => { if (!visitorMoved) openBook(books[0]); }, 650);
 
 /* ---------- SisGerArq: endereço de cada documento ---------- */
 
@@ -249,3 +219,24 @@ copyButton.addEventListener('click', async () => {
   }
   setTimeout(() => { copyButton.textContent = 'Copiar'; }, 2200);
 });
+
+/* ---------- Fim: BRUNNETT e EVILLINK se invertem ---------- */
+
+// Os dois nomes têm oito letras. Cada par é uma peça só, com uma letra em pé e a outra espelhada embaixo:
+// girar a peça em torno da linha troca as duas de lugar.
+const mirror = find('.mirror');
+const mirrorLetters = find('.mirror-letters', mirror);
+
+mirrorLetters.innerHTML = [...'BRUNNETT'].map((letter, index) => `
+  <svg class="mirror-pair" viewBox="0 0 100 200" style="--wave:${index * 55}ms">
+    <rect width="100.6" height="100" fill="var(--wall)"/><rect y="100" width="100.6" height="100" fill="var(--wine)"/>
+    <text x="50" y="100" fill="var(--wine)">${letter}</text>
+    <g transform="translate(0 200) scale(1 -1)"><text x="50" y="100" fill="var(--wall)">${'EVILLINK'[index]}</text></g>
+  </svg>`).join('');
+
+for (const pair of mirrorLetters.children) {
+  let timer;
+  pair.addEventListener('pointerenter', () => { clearTimeout(timer); pair.classList.add('is-turned'); });
+  pair.addEventListener('pointerleave', () => { timer = setTimeout(() => pair.classList.remove('is-turned'), 420); });
+}
+find('.mirror-flip', mirror).addEventListener('click', () => mirror.classList.toggle('is-flipped'));

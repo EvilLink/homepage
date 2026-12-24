@@ -1,0 +1,5 @@
+/* Ciências das Religiões: a dissertação, embaixo da estampa. */
+
+.thesis { display: grid; align-content: start; gap: 1.1rem; }
+.thesis h2 { text-wrap: balance; }
+.thesis .button { text-decoration: none; }

@@ -52,10 +52,42 @@
             <dt>regras-de-tdd</dt>
             <dd>Lê o repositório e escreve nele as regras de teste daquele projeto.</dd>
           </dl>
-          <h2>Para instalar no Claude Code</h2>
-          <div class="command">
-            <code>claude plugin marketplace add <span>EvilLink/dev-skills</span></code>
-            <button class="button" type="button" data-copy>Copiar</button>
+        </div>
+        <div class="install">
+          <h2>Para instalar</h2>
+          <p class="note">Os plugins são independentes: rode só as linhas dos que precisar. Depois, abra uma sessão nova do agente.</p>
+          <div class="commands">
+            <div class="command">
+              <h3 id="install-claude">Claude Code</h3>
+              <button class="button button-quiet" type="button" data-copy aria-describedby="install-claude">Copiar</button>
+              <code>
+                <span>claude plugin marketplace add EvilLink/dev-skills</span>
+                <span>claude plugin install regras-de-projeto@evillink</span>
+                <span>claude plugin install arquitetura-ddd-n-layered@evillink</span>
+                <span>claude plugin install regras-de-tdd@evillink</span>
+              </code>
+            </div>
+            <div class="command">
+              <h3 id="install-codex">Codex CLI</h3>
+              <button class="button button-quiet" type="button" data-copy aria-describedby="install-codex">Copiar</button>
+              <code>
+                <span>codex plugin marketplace add EvilLink/dev-skills</span>
+                <span>codex plugin add regras-de-projeto@evillink</span>
+                <span>codex plugin add arquitetura-ddd-n-layered@evillink</span>
+                <span>codex plugin add regras-de-tdd@evillink</span>
+              </code>
+            </div>
+            <div class="command">
+              <h3 id="install-antigravity">Antigravity CLI</h3>
+              <button class="button button-quiet" type="button" data-copy aria-describedby="install-antigravity">Copiar</button>
+              <code>
+                <span>agy plugin install https://github.com/EvilLink/dev-skills</span>
+              </code>
+            </div>
+            <div class="command">
+              <h3>Cursor, GitHub Copilot e outros</h3>
+              <p>Vale para qualquer agente que leia SKILL.md: copie a pasta de cada skill para a pasta de skills dele, como explica o <a href="https://github.com/EvilLink/dev-skills#-instala%C3%A7%C3%A3o">README</a>.</p>
+            </div>
           </div>
         </div>
         <a class="back" href="index.html">Voltar à estante</a>

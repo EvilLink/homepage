@@ -1,22 +1,28 @@
-/* dev-skills: plugins e comando de instalação. */
+/* dev-skills: plugins e comandos de instalação. */
 
 .plugins dt { font-size: 1.25rem; font-weight: 700; }
 .plugins dd { max-width: 34rem; margin-top: .2rem; text-wrap: pretty; }
 .plugins dd + dt { margin-top: 1.4rem; }
-.plugins h2 { margin-top: 2.4rem; }
+
+/* A instalação usa a largura toda da folha, com uma ferramenta em cada quadro. */
+.install { grid-column: 1 / -1; }
+.install .note { margin-top: .3rem; }
+.commands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  gap: 1.8rem clamp(1.5rem, 3vw, 2.6rem);
+  margin-top: 1.5rem;
+}
 .command {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .7rem;
-  align-items: stretch;
-  margin-top: .8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(2.4rem, auto); /* o quadro sem botão alinha com o vizinho */
+  align-content: start;
+  align-items: center;
+  gap: .6rem;
 }
-.command code {
-  flex: 1 1 18rem;
-  padding: .85rem 1rem;
-  border-radius: 3px;
-  background: #FBE6E2;
-  font-size: .95rem;
-}
-.command code span { white-space: nowrap; }
-.command .button { min-width: 7rem; }
+.command h3 { font-size: 1.0625rem; font-weight: 700; }
+.command .button { min-width: 6.4rem; padding: .4rem .9rem; }
+.command :is(code, p) { grid-column: 1 / -1; }
+.command code { padding: .85rem 1rem; border-radius: 3px; background: #FBE6E2; font-size: .875rem; }
+.command code span { display: block; padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: anywhere; } /* a quebra de um comando longo fica recuada */

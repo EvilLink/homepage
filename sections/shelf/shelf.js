@@ -3,6 +3,7 @@
 // Estante: abre e fecha os livros.
 
 const books = findAll('.book');
+const bats = find('.bats');
 let visitorMoved = false;
 
 // Um livro aberto por vez. O movimento é todo do CSS; aqui só muda quem está aberto.
@@ -13,6 +14,9 @@ function openBook(target) {
     find('.page', book).inert = !isOpen;
     find('.spine', book).setAttribute('aria-expanded', String(isOpen));
   }
+  // Ler o offsetWidth entre tirar e pôr a classe faz a revoada recomeçar a cada livro.
+  bats.classList.remove('is-loose');
+  if (target) { void bats.offsetWidth; bats.classList.add('is-loose'); }
 }
 
 // O navegador pode bloquear o armazenamento. Sem ele, a estante só esquece qual era o livro.

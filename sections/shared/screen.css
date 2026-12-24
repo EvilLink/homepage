@@ -25,7 +25,8 @@ main { padding-block: clamp(1.8rem, 4.4vw, 4rem) clamp(3rem, 7vw, 6rem); }
   margin-inline: var(--gutter);
   padding: .7rem 1.3rem 1.3rem 0;
   border-radius: 10px 5px 5px 10px;
-  background: var(--cover);
+  background: linear-gradient(90deg, rgb(255 255 255 / .1), transparent 3%, rgb(0 0 0 / .3) 7.5%, transparent 9%), var(--cover);
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / .6);
 }
 .volume-spine {
   justify-self: center;
@@ -42,8 +43,11 @@ main { padding-block: clamp(1.8rem, 4.4vw, 4rem) clamp(3rem, 7vw, 6rem); }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(2.5rem, 5.5vw, 5.5rem);
   padding: clamp(1.25rem, 4.6vw, 4.2rem);
-  background: linear-gradient(90deg, rgb(67 15 42 / .14), transparent 2.5%) var(--paper);
-  box-shadow: 3px 3px 0 #E6C5BE, 6px 6px 0 var(--paper), 9px 9px 0 #E6C5BE;
+  background:
+    linear-gradient(90deg, rgb(20 6 12 / .35), transparent 3.5%),
+    radial-gradient(120% 105% at 50% 45%, transparent 55%, var(--paper-edge)),
+    var(--paper);
+  box-shadow: 3px 3px 0 var(--leaf), 6px 6px 0 var(--paper-edge), 9px 9px 0 var(--leaf);
 }
 .back { grid-column: 1 / -1; justify-self: end; margin-top: -1.4rem; font-weight: 600; }
 
@@ -67,7 +71,7 @@ main { padding-block: clamp(1.8rem, 4.4vw, 4rem) clamp(3rem, 7vw, 6rem); }
   margin-top: auto;
   padding-top: 2rem;
 }
-.facts dt { color: var(--wine-soft); }
+.facts dt { color: var(--bone-soft); }
 .facts dd { font-weight: 600; overflow-wrap: anywhere; }
 
 /* O lado direito da folha: uma demonstração ou, enquanto não há uma, uma estampa. */
@@ -95,20 +99,20 @@ main { padding-block: clamp(1.8rem, 4.4vw, 4rem) clamp(3rem, 7vw, 6rem); }
 }
 
 .sheet h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
-.note { max-width: 34rem; color: var(--wine-soft); font-size: .98rem; }
+.note { max-width: 34rem; color: var(--bone-soft); font-size: .98rem; }
 
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .button {
   padding: .8rem 1.25rem;
   border: 0;
   border-radius: 3px;
-  background: var(--plum);
-  color: #fff;
+  background: var(--blood);
+  color: var(--bone);
   font-weight: 600;
   cursor: pointer;
 }
-.button:hover { background: var(--wine); }
-.button-quiet { background: var(--quiet); color: var(--wine); }
+.button:hover { background: var(--blood-deep); }
+.button-quiet { background: var(--quiet); color: var(--bone); }
 .button-quiet:hover { background: var(--quiet-deep); }
 
 @media (max-width: 900px) {

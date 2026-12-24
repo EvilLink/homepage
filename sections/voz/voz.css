@@ -2,7 +2,7 @@
 
 .band { display: block; width: 100%; height: auto; margin-top: 1.8rem; border-radius: 5px; }
 .story .facts dd { grid-column: 2; }
-.story .facts span { color: var(--wine-soft); font-weight: 400; white-space: nowrap; }
+.story .facts span { color: var(--bone-soft); font-weight: 400; white-space: nowrap; }
 
 .record { display: grid; align-content: start; gap: 1.1rem; }
 .record .plate img { display: block; width: 100%; height: auto; }
@@ -17,6 +17,6 @@
   border-top: 1px solid var(--quiet-deep);
   counter-increment: track;
 }
-.tracks li::before { content: counter(track); color: var(--wine-soft); }
+.tracks li::before { content: counter(track); color: var(--bone-soft); }
 .tracks a { font-weight: 600; }
-.tracks span { color: var(--wine-soft); font-variant-numeric: tabular-nums; }
+.tracks span { color: var(--bone-soft); font-variant-numeric: tabular-nums; }

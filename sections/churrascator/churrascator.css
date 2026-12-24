@@ -36,7 +36,8 @@
 
 .receipt {
   padding: 1.4rem clamp(1rem, 4vw, 1.5rem) 2rem;
-  background: #FFEFB8;
+  background: #E9DCBC;
+  color: var(--night);
   font-variant-numeric: tabular-nums;
   -webkit-mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
@@ -52,6 +53,6 @@
 .receipt th, .receipt td { padding-block: .16rem; vertical-align: baseline; }
 .receipt table + table { margin-top: 1.1rem; }
 .receipt .total {
-  background: repeating-linear-gradient(90deg, var(--wine-soft) 0 7px, transparent 7px 12px) 0 .4rem / 100% 2px no-repeat;
+  background: repeating-linear-gradient(90deg, #572725 0 7px, transparent 7px 12px) 0 .4rem / 100% 2px no-repeat;
 }
 .receipt .total > * { padding-top: .85rem; font-weight: 700; }

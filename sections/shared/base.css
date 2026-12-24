@@ -2,22 +2,40 @@
    A ideia do visual é uma estante: o nome fica em pé em cima dela, e cada andar guarda um livro, que é um grupo
    e se abre. */
 
+/* O tema é o do conde Drácula: noite, mogno, cetim vermelho e luz de vela. */
 :root {
-  --wall: #F6BDB6;
-  --wall-deep: #EDA59D;
-  --wine: #430F2A;
-  --wine-soft: #7A3F56;
-  --paper: #FFFAF8;
-  --tomato: #D93A26;
-  --tomato-deep: #A92817;
-  --mustard: #F4B03A;
-  --mustard-deep: #CC8717;
-  --teal: #12696B;
-  --teal-deep: #0B4B4D;
-  --plum: #7C1638;
-  --plum-deep: #560C26;
-  --quiet: #F9D9D4;
-  --quiet-deep: #F2BFB7;
+  color-scheme: dark;
+
+  /* O quarto, e o texto claro que vale nele e nas páginas. */
+  --night: #150C19;
+  --crypt: #0B060E;
+  --wood: #4A141B;
+  --wood-light: #7A2A2C;
+  --bone: #EADFCB;
+  --bone-soft: #BDA0A4;
+  --amber: #E9A63A;
+  --crimson: #C0192E;
+  --line: #0D0610; /* contorno das ilustrações */
+
+  /* Capas. O amarelo com letras vermelhas é o da primeira edição de Drácula, de 1897. */
+  --blood: #8C1220;
+  --blood-deep: #5E0A15;
+  --cloth: #CC9C36;
+  --cloth-deep: #8F6A20;
+  --moss: #1F4B43;
+  --moss-deep: #12302B;
+  --velvet: #45204F;
+  --velvet-deep: #2B1133;
+
+  /* Forro de cetim das capas, como o da capa do conde. */
+  --satin: repeating-linear-gradient(98deg, #7E0F1C 0, #A81B2D 4%, #8C1220 9%, #650A15 15%, #7E0F1C 19%);
+
+  /* Página. */
+  --paper: #201426;
+  --paper-edge: #130B18;
+  --leaf: #3A2842;
+  --quiet: #38233C;
+  --quiet-deep: #4A2F4E;
   --ease: cubic-bezier(.4, .1, .2, 1);
 
   /* Margem lateral única: estante, livros e fim da página começam na mesma linha. */
@@ -35,8 +53,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--wall);
-  color: var(--wine);
+  background:
+    radial-gradient(75rem 34rem at 50% -8rem, #311634, transparent) no-repeat,
+    var(--night);
+  color: var(--bone);
   font: 400 1.0625rem/1.55 Rubik, system-ui, sans-serif;
 }
 
@@ -52,11 +72,11 @@ button, input { font: inherit; color: inherit; }
   letter-spacing: -.045em;
 }
 
-/* Anel duplo: o branco aparece sobre as cores, o escuro aparece sobre o branco. */
+/* Anel duplo: o claro aparece sobre a noite e as páginas, o escuro aparece sobre o que é claro. */
 :focus-visible {
-  outline: 3px solid var(--wine);
+  outline: 3px solid var(--bone);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px #fff;
+  box-shadow: 0 0 0 3px var(--night);
 }
 
 .visually-hidden {
@@ -68,7 +88,7 @@ button, input { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-.board { height: 14px; background: var(--wine); }
+.board { height: 14px; background: var(--wood); box-shadow: inset 0 2px 0 var(--wood-light), 0 10px 24px rgb(0 0 0 / .45); }
 
 /* Sem JavaScript, some o que só funciona com ele. */
 html:not(.js) :is(.demo, .mirror-flip, .empty-hint) { display: none; }

@@ -6,6 +6,8 @@
   --name-size: calc(var(--content) * .0918);
   --plank: 12px;
   --groups: 4; /* quantos livros: ao acrescentar um, mude só aqui e dê a ele o próximo --floor no shelf.html */
+  position: relative;
+  isolation: isolate;
   padding-top: var(--name-top);
   overflow-x: clip;
 }
@@ -34,9 +36,10 @@
   position: relative;
   padding-inline: calc(var(--plank) + var(--pad));
   background:
-    linear-gradient(90deg, var(--wine) var(--plank), transparent 0 calc(100% - var(--plank)), var(--wine) 0),
-    repeating-linear-gradient(transparent 0 calc(var(--row) - var(--plank)), var(--wine) 0 var(--row)) 0 0 / 100% calc(var(--planks) * var(--row)) no-repeat,
-    var(--wall-deep);
+    linear-gradient(90deg, var(--wood) var(--plank), transparent 0 calc(100% - var(--plank)), var(--wood) 0),
+    repeating-linear-gradient(transparent 0 calc(var(--row) - var(--plank)), var(--wood-light) 0 calc(var(--row) - var(--plank) + 2px), var(--wood) 0 var(--row)) 0 0 / 100% calc(var(--planks) * var(--row)) no-repeat,
+    radial-gradient(90% 60% at 50% 100%, #2A1420, transparent),
+    var(--crypt);
 }
 .book { align-self: end; height: var(--t); margin-bottom: var(--plank); }
 
@@ -53,6 +56,7 @@
   background:
     linear-gradient(var(--on-cover) 0 0) 3.500% 0 / 3px 100% no-repeat,
     linear-gradient(var(--on-cover) 0 0) 96.500% 0 / 3px 100% no-repeat,
+    linear-gradient(rgb(255 255 255 / .14), transparent 35%, rgb(0 0 0 / .4)),
     linear-gradient(var(--cover-deep) 0 6px, var(--cover) 0 calc(100% - 6px), var(--cover-deep) 0);
   color: var(--on-cover);
   text-align: start;
@@ -65,7 +69,7 @@
 }
 .imprint { width: calc(var(--h) * .055); height: calc(var(--h) * .11); }
 symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle; }
-.spine:focus-visible { outline-offset: -8px; box-shadow: inset 0 0 0 5px #fff; }
+.spine:focus-visible { outline-offset: -8px; box-shadow: inset 0 0 0 5px var(--night); }
 
 .page {
   display: flex;
@@ -74,14 +78,17 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
   border: solid var(--cover-deep);
   border-width: 7px 7px 7px 0;
   border-radius: 0 5px 5px 0;
-  background: linear-gradient(90deg, rgb(67 15 42 / .2), transparent 9%) var(--paper);
+  background:
+    linear-gradient(90deg, rgb(20 6 12 / .5), transparent 10%),
+    radial-gradient(120% 105% at 40% 45%, transparent 50%, var(--paper-edge)),
+    var(--paper);
 }
 .page .display { font-size: clamp(1.05rem, calc(var(--d) * .078), 1.7rem); }
 .page-text { margin-top: .7rem; font-size: clamp(.9rem, calc(var(--d) * .053), 1.1rem); line-height: 1.4; }
 .page ul { display: grid; gap: calc(var(--d) * .035); margin-block: calc(var(--d) * .055) .7rem; }
 .page li a { display: inline-block; font-weight: 700; font-size: clamp(1.05rem, calc(var(--d) * .07), 1.45rem); line-height: 1.15; }
 .page li a:hover { text-decoration-thickness: .16em; }
-.page li span { display: block; color: var(--wine-soft); font-size: clamp(.85rem, calc(var(--d) * .049), 1rem); line-height: 1.35; }
+.page li span { display: block; color: var(--bone-soft); font-size: clamp(.85rem, calc(var(--d) * .049), 1rem); line-height: 1.35; }
 .page-close {
   align-self: start;
   margin-top: auto;
@@ -113,6 +120,7 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
   border: solid var(--cover-deep);
   border-width: 7px 0 7px 7px;
   border-radius: 5px 0 0 5px;
+  background: var(--satin);
   transform: rotateY(180deg);
   cursor: pointer;
 }
@@ -121,9 +129,54 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
   content: "";
   position: absolute;
   inset: 0 0 0 91%;
-  background: linear-gradient(270deg, rgb(67 15 42 / .3), transparent);
+  background: linear-gradient(270deg, rgb(20 6 12 / .7), transparent);
 }
-.rays { background: repeating-conic-gradient(from -6deg at 50% 69%, #E5563F 0 12deg, var(--tomato) 0 24deg); }
+
+/* A lua de sangue nasce atrás do livro aberto. --moon: raio e centro. */
+.bookcase::before {
+  content: "";
+  z-index: -1;
+  background:
+    radial-gradient(circle calc(var(--moon) * .16) at calc(var(--moon-x) - var(--moon) * .52) calc(var(--moon-y) - var(--moon) * .5), rgb(40 6 14 / .5) 80%, transparent),
+    radial-gradient(circle calc(var(--moon) * .1) at calc(var(--moon-x) - var(--moon) * .2) calc(var(--moon-y) - var(--moon) * .74), rgb(40 6 14 / .4) 80%, transparent),
+    radial-gradient(circle calc(var(--moon) * .22) at calc(var(--moon-x) + var(--moon) * .6) calc(var(--moon-y) - var(--moon) * .36), rgb(40 6 14 / .38) 80%, transparent),
+    radial-gradient(circle var(--moon) at var(--moon-x) var(--moon-y), #8E2A24, #7A1C1F 65%, #5C121B calc(100% - 1px), transparent),
+    radial-gradient(circle calc(var(--moon) * 1.6) at var(--moon-x) var(--moon-y), rgb(140 24 34 / .3) 55%, transparent);
+}
+
+/* Os morcegos saem de dentro do livro que abre. --bx e --by: até onde cada um voa; --at: quando sai. */
+.bats { position: absolute; z-index: 2; pointer-events: none; }
+.bats svg {
+  position: absolute;
+  width: var(--wing);
+  height: calc(var(--wing) * .5);
+  margin: calc(var(--wing) * -.25) 0 0 calc(var(--wing) * -.5);
+  fill: #050207;
+  opacity: 0;
+}
+.bats.is-loose svg { animation: bat-fly 1.9s calc(.62s + var(--at)) cubic-bezier(.3, .1, .6, 1) both; }
+.bats.is-loose use { animation: bat-flap .13s 18 alternate ease-in-out; transform-origin: 50% 40%; }
+@keyframes bat-fly {
+  0% { opacity: 0; transform: scale(.15); }
+  14% { opacity: 1; }
+  50% { transform: translate(calc(var(--bx) * .38), calc(var(--by) * .62)) rotate(calc(var(--tilt) * -1)) scale(.8); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--bx), var(--by)) rotate(var(--tilt)) scale(1.05); }
+}
+@keyframes bat-flap { to { transform: scale(.82, .45); } }
+
+/* A vela do último andar: a luz dela passa da moldura do desenho. */
+.shelf-decor { overflow: visible; clip-path: inset(-6rem -6rem 0); pointer-events: none; }
+.flame { transform-origin: 262px 58px; animation: flicker 2.7s infinite ease-in-out; }
+.glow { animation: glow 2.7s infinite ease-in-out; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(.92, 1.08) skewX(2deg); }
+  37% { transform: scale(1.04, .93); }
+  52% { transform: scale(.95, 1.05) skewX(-3deg); }
+  74% { transform: scale(1.02, .97) skewX(1deg); }
+}
+@keyframes glow { 0%, 100%, 52% { opacity: 1; } 37% { opacity: .82; } 74% { opacity: .9; } }
 
 /* Em tela larga a estante é uma coluna à esquerda, do nome até o chão. O livro escolhido sai para a direita,
    fica em pé, gira e abre, sempre no mesmo lugar. Só translate, rotate e transform mudam: nada é recalculado
@@ -147,6 +200,13 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
     min-height: 100svh;
   }
   .name, .bookcase .board { grid-column: 1 / -1; }
+  .bookcase::before {
+    --moon: calc(var(--d) * 1.24);
+    --moon-x: calc(var(--gutter) + var(--case) + var(--gap) + var(--d));
+    --moon-y: 58%;
+    grid-area: 3 / 1 / 4 / -1;
+  }
+  .bats { left: calc(var(--gutter) + var(--case) + var(--gap) + var(--d)); bottom: calc(100% - 100svh + var(--below) + var(--h) * .55); }
   .intro { grid-area: 3 / 2; align-self: start; margin-left: 0; }
 
   /* O ponto de vista fica no alto do móvel: de cada livro fechado se vê a lombada e um pouco da capa, por cima. */
@@ -251,6 +311,15 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
     --name-top: clamp(1.2rem, 3svh, 2.6rem);
     padding-bottom: calc(var(--spread) + 2.2rem);
   }
+  .bookcase::before {
+    --moon: calc(var(--content) * .56);
+    --moon-x: 50%;
+    --moon-y: 56%;
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--spread) + 2.2rem);
+  }
+  .bats { left: 50%; bottom: calc(var(--spread) * .6 + 1.3rem); }
   .intro { margin-block: clamp(1rem, 2.4svh, 1.8rem); }
   .shelves { margin-inline: var(--gutter); }
   .shelf-decor, .empty-hint, .page-close { display: none; }

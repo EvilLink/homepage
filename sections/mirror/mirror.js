@@ -8,9 +8,9 @@ const mirrorLetters = find('.mirror-letters', mirror);
 
 mirrorLetters.innerHTML = [...'BRUNNETT'].map((letter, index) => `
   <svg class="mirror-pair" viewBox="0 0 100 200" style="--wave:${index * 55}ms">
-    <rect width="100.6" height="100" fill="var(--wall)"/><rect y="100" width="100.6" height="100" fill="var(--wine)"/>
-    <text x="50" y="100" fill="var(--wine)">${letter}</text>
-    <g transform="translate(0 200) scale(1 -1)"><text x="50" y="100" fill="var(--wall)">${'EVILLINK'[index]}</text></g>
+    <rect width="100.6" height="100" fill="var(--night)"/><rect y="100" width="100.6" height="100" fill="var(--crimson)"/>
+    <text x="50" y="100" fill="var(--crimson)">${letter}</text>
+    <g transform="translate(0 200) scale(1 -1)"><text x="50" y="100" fill="var(--night)">${'EVILLINK'[index]}</text></g>
   </svg>`).join('');
 
 for (const pair of mirrorLetters.children) {

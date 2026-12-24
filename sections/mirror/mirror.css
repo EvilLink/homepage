@@ -1,8 +1,8 @@
-/* O fim da página: BRUNNETT e EVILLINK se invertem. */
+/* O fim da página: BRUNNETT e EVILLINK se invertem. Vampiro não tem reflexo: no sangue, quem aparece é o outro. */
 
 .mirror {
-  --top: var(--wall);
-  --bottom: var(--wine);
+  --top: var(--night);
+  --bottom: var(--crimson);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -10,7 +10,7 @@
   grid-template-rows: 1fr auto 1fr;
   min-height: min(100svh, 54rem);
 }
-.mirror.is-flipped { --top: var(--wine); --bottom: var(--wall); }
+.mirror.is-flipped { --top: var(--crimson); --bottom: var(--night); }
 .mirror::before, .mirror::after {
   content: "";
   position: absolute;
@@ -22,9 +22,9 @@
 .mirror::before { top: 0; background-color: var(--top); }
 .mirror::after { bottom: 0; background-color: var(--bottom); }
 
-.mirror-half { display: grid; gap: 1.3rem; padding: clamp(1.8rem, 6svh, 3.8rem) var(--gutter); transition: color .5s .2s; }
-.mirror-top { align-content: start; justify-items: start; color: var(--bottom); }
-.mirror-bottom { align-content: end; justify-items: end; color: var(--top); }
+.mirror-half { display: grid; gap: 1.3rem; padding: clamp(1.8rem, 6svh, 3.8rem) var(--gutter); }
+.mirror-top { align-content: start; justify-items: start; }
+.mirror-bottom { align-content: end; justify-items: end; }
 .mirror p { max-width: 27em; font-size: clamp(1.1rem, 1.5vw, 1.45rem); font-weight: 500; line-height: 1.42; text-wrap: pretty; }
 
 /* Cada nome fica do lado dele, e os dois trocam de lugar quando a página vira. */
@@ -55,11 +55,10 @@
   padding: .85rem 1.4rem;
   border: 0;
   border-radius: 3px;
-  background: var(--bottom);
-  color: var(--top);
+  background: var(--bone);
+  color: var(--night);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color .5s .2s, color .5s .2s;
 }
 .mirror-link { font-size: clamp(1.1rem, 1.5vw, 1.45rem); font-weight: 600; }
 .mirror-link:hover { text-decoration-thickness: .16em; }

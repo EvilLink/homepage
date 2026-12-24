@@ -1,289 +1,174 @@
 <!doctype html>
+<!-- Gerado pelo build.py a partir de pages/ e sections/. Não edite aqui: a próxima geração apaga a mudança. -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bruno Brunnett (EvilLink)</title>
   <meta name="description" content="Bruno Brunnett cuida do arquivo do Cadastro Único em Bayeux e escreveu o sistema que diz onde cada documento está. C#, Kotlin e IA para jogos.">
+  <meta property="og:title" content="Bruno Brunnett (EvilLink)">
+  <meta property="og:description" content="Cuido do arquivo do Cadastro Único em Bayeux e escrevi o sistema que diz onde cada documento está.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F6BDB6">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Bruno Brunnett (EvilLink)">
-  <meta property="og:description" content="Cuido do arquivo do Cadastro Único em Bayeux e escrevi o sistema que diz onde cada documento está.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&amp;family=Rubik:wght@300..900&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sections/shared/base.css">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="script.js" defer></script>
+  <script src="sections/shared/base.js" defer></script>
+  <link rel="stylesheet" href="sections/shelf/shelf.css">
+  <link rel="stylesheet" href="sections/mirror/mirror.css">
+  <script src="sections/shelf/shelf.js" defer></script>
+  <script src="sections/mirror/mirror.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#sisgerarq">Ir para os projetos</a>
-
-  <!-- Selo das lombadas: as iniciais dos dois nomes, espelhadas como no fim da página. -->
-  <svg class="visually-hidden" aria-hidden="true">
-    <symbol id="imprint" viewBox="0 0 100 200">
-      <rect width="100" height="100" fill="#F6BDB6"/><rect y="100" width="100" height="100" fill="#430F2A"/>
-      <text x="50" y="100" fill="#430F2A">B</text>
-      <g transform="translate(0 200) scale(1 -1)"><text x="50" y="100" fill="#F6BDB6">E</text></g>
-    </symbol>
-  </svg>
-
-  <header class="bookcase" id="top">
-    <h1 class="display name">Bruno Brunnett</h1>
-    <div class="board"></div>
-    <p class="intro">Cuido do arquivo do Cadastro Único em Bayeux, na Paraíba, e escrevi o sistema que diz onde cada documento está. Estudo Ciência da Computação na UFPB, com foco em C# e IA para jogos.</p>
-
-    <!-- Projeto novo: acrescente um item na lista do livro e a seção dele no main.
-         Grupo novo: copie um .book, dê a ele o próximo --floor (o andar, de cima para baixo) e aumente o --groups no style.css. -->
-    <nav class="shelves" aria-label="Livros da estante">
-      <div class="book" style="--floor:0;--cover:var(--tomato);--cover-deep:var(--tomato-deep);--on-cover:#fff;--tall:1;--title:.118">
-        <div class="book-body">
-          <button class="spine" type="button" aria-expanded="false" aria-controls="book-systems"><span class="display">Sistemas</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
-          <div class="page" id="book-systems" tabindex="-1">
-            <p class="display">Sistemas</p>
-            <p class="page-text">Um sistema para Windows, um aplicativo Android e regras para agentes de IA.</p>
-            <ul>
-              <li><a href="#sisgerarq">SisGerArq</a> <span>Windows, em C#</span></li>
-              <li><a href="#churrascator">Churrascator</a> <span>Android, em Kotlin</span></li>
-              <li><a href="#dev-skills">dev-skills</a> <span>Plugins para agentes de IA</span></li>
-            </ul>
-            <button class="page-close" type="button">Fechar o livro</button>
-          </div>
-          <div class="cover" aria-hidden="true">
-            <div class="cover-outside"><span class="display">Sistemas</span></div>
-            <div class="cover-inside rays">
-              <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax slice" stroke="#430F2A" stroke-width="6" stroke-linejoin="round">
-                <path d="M0 0V16.500L4.200 12.900 6.900 19.200 9.600 18 6.900 11.900H12Z" transform="translate(120 246) rotate(-157.400) scale(8.400)" fill="#FFFAF8" stroke-width=".780"/>
-                <path d="M22 346L44 282 80 242 110 232 152 234 188 268 218 346Z" fill="#7C1638"/>
-                <path d="M80 242L102 272 84 346H22L44 282Z" fill="#A8345A"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="book" style="--floor:1;--cover:var(--mustard);--cover-deep:var(--mustard-deep);--on-cover:var(--wine);--tall:.93;--title:.118">
-        <div class="book-body">
-          <button class="spine" type="button" aria-expanded="false" aria-controls="book-studies"><span class="display">Estudos</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
-          <div class="page" id="book-studies" tabindex="-1">
-            <p class="display">Estudos</p>
-            <p class="page-text">Duas áreas na mesma universidade, a UFPB.</p>
-            <ul>
-              <li><a href="#computacao">Computação</a> <span>Graduação, 7º período</span></li>
-              <li><a href="#religioes">Ciências das Religiões</a> <span>Graduação e mestrado</span></li>
-            </ul>
-            <button class="page-close" type="button">Fechar o livro</button>
-          </div>
-          <div class="cover" aria-hidden="true">
-            <div class="cover-outside"><span class="display">Estudos</span></div>
-            <div class="cover-inside">
-              <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMid slice" stroke="#430F2A" stroke-width="5">
-                <circle cx="120" cy="186" r="98" fill="#FAD27C" stroke="none"/>
-                <path d="M36 186L120 126 204 186Z" fill="#FFFAF8"/>
-                <path d="M54 186L120 142 186 186M74 186L120 157 166 186" fill="none" stroke-width="3"/>
-                <path d="M20 188L120 114 220 188" fill="none" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
-                <path d="M20 188L120 114 220 188" fill="none" stroke="#12696B" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-                <path d="M44 202h27v86H44zM169 202h27v86h-27z" fill="#D93A26"/><path d="M85 202h27v86H85z" fill="#12696B"/><path d="M128 202h27v86h-27z" fill="#7C1638"/>
-                <path d="M44 218h27M85 218h27M128 218h27M169 218h27M44 272h27M85 272h27M128 272h27M169 272h27" stroke-width="4"/>
-                <path d="M34 188h172v15H34zM28 288h184v17H28zM14 305h212v22H14z" fill="#FFFAF8"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="book" style="--floor:2;--cover:var(--teal);--cover-deep:var(--teal-deep);--on-cover:#fff;--tall:.97;--title:.086">
-        <div class="book-body">
-          <button class="spine" type="button" aria-expanded="false" aria-controls="book-off-hours"><span class="display">Fora do<br>expediente</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
-          <div class="page" id="book-off-hours" tabindex="-1">
-            <p class="display">Fora do expediente</p>
-            <p class="page-text">O que eu faço quando não estou trabalhando: canto e jogo.</p>
-            <ul>
-              <li><a href="#voz">Voz</a> <span>Músico vocalista</span></li>
-              <li><a href="#jogos">Jogos</a> <span>Há mais de três décadas</span></li>
-            </ul>
-            <button class="page-close" type="button">Fechar o livro</button>
-          </div>
-          <div class="cover" aria-hidden="true">
-            <div class="cover-outside"><span class="display">Fora do<br>expediente</span></div>
-            <div class="cover-inside">
-              <svg viewBox="20 -30 560 793" preserveAspectRatio="xMidYMid slice" stroke="#430F2A" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M300 418C300 350 210 372 196 320S330 262 404 286 520 262 508 214" fill="none" stroke-width="32"/>
-                <path d="M300 418C300 350 210 372 196 320S330 262 404 286 520 262 508 214" fill="none" stroke="#FFFAF8" stroke-width="13"/>
-                <g transform="rotate(24 508 190)"><path d="M484 118h48l-9 108h-30z" fill="#FFFAF8"/><circle cx="508" cy="70" r="44" fill="#F4B03A"/><path d="M474 100h68v22h-68z" fill="#FFFAF8"/></g>
-                <path d="M170 410h260c74 0 118 46 118 106 0 58-40 98-92 98-36 0-58-18-80-44H224c-22 26-44 44-80 44-52 0-92-40-92-98 0-60 44-106 118-106z" fill="#FFFAF8"/>
-                <path d="M134 480h30v26h26v30h-26v26h-30v-26h-26v-30h26z" fill="#430F2A" stroke="none"/>
-                <path d="M252 522l32-15M314 522l32-15" stroke-width="17"/>
-                <circle cx="420" cy="542" r="25" fill="#D93A26" stroke-width="11"/><circle cx="474" cy="498" r="25" fill="#D93A26" stroke-width="11"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="book" style="--floor:3;--cover:var(--plum);--cover-deep:var(--plum-deep);--on-cover:var(--wall);--tall:.9;--title:.118">
-        <div class="book-body">
-          <button class="spine" type="button" aria-expanded="false" aria-controls="book-contact"><span class="display">Contato</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
-          <div class="page" id="book-contact" tabindex="-1">
-            <p class="display">Contato</p>
-            <p class="page-text">O que é público está no GitHub, e é por lá que a gente conversa.</p>
-            <ul>
-              <li><a href="https://github.com/EvilLink">GitHub</a> <span>github.com/EvilLink</span></li>
-            </ul>
-            <button class="page-close" type="button">Fechar o livro</button>
-          </div>
-          <div class="cover" aria-hidden="true">
-            <div class="cover-outside"><span class="display">Contato</span></div>
-            <div class="cover-inside">
-              <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax slice" stroke="#430F2A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M0 306h240v40H0z" fill="#560C26" stroke="none"/>
-                <path d="M113 232h15v84h-15zM88 312h65v13H88z" fill="#F6BDB6"/>
-                <path d="M46 214C34 132 68 84 120 84S206 132 194 214C192 230 182 238 168 238H72C58 238 48 230 46 214Z" fill="#F4B03A"/>
-                <path d="M66 210C56 144 84 104 120 104S184 144 174 210C173 220 166 224 158 224H82C74 224 67 220 66 210Z" fill="#A92817"/>
-                <rect x="96" y="142" width="58" height="72" rx="7" fill="#FFFAF8"/><path d="M106 152h38v13h-38z" fill="#12696B" stroke-width="4"/>
-                <path d="M111 178h.1M125 178h.1M139 178h.1M111 190h.1M125 190h.1M139 190h.1M111 202h.1M125 202h.1M139 202h.1" stroke-width="7.500"/>
-                <path d="M86 206c-14 8 4 14-4 22s-14 0-8 12" fill="none" stroke-width="4"/>
-                <path d="M80 150c-7 14-7 42 0 56" fill="none" stroke-width="15"/><path d="M80 150c-7 14-7 42 0 56" fill="none" stroke="#FFFAF8" stroke-width="6"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- O último andar é só enfeite: livros sem título e um mandacaru. -->
-      <svg class="shelf-decor" viewBox="0 0 480 130" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
-        <path fill="#DF8D84" d="M2 26h24v104H2zM54 40h20v90H54zM102 20h28v110h-28zM190 112h138v18H190z"/>
-        <path fill="#D67F76" d="M28 46h24v84H28zM76 30h24v100H76zM200 94h112v18H200z"/>
-        <path fill="#DF8D84" d="M133 45l20-4 16 86-20 3z"/>
-        <g fill="none" stroke="#12696B" stroke-linecap="round" stroke-linejoin="round"><path d="M404 92V36" stroke-width="18"/><path d="M404 72h-19V52M404 62h18V40" stroke-width="11"/></g>
-        <circle cx="404" cy="25" r="5.500" fill="#FFFAF8"/>
-        <path fill="#D93A26" d="M383 94h42l-5 36h-32z"/><path fill="#A92817" d="M379 88h50v11h-50z"/>
-      </svg>
-    </nav>
-    <p class="empty-hint">Escolha um livro da estante.</p>
-    <div class="board"></div>
-  </header>
-
   <main>
-    <section class="volume" id="sisgerarq" style="--cover:var(--mustard);--on-cover:var(--wine)">
-      <h2 class="display volume-spine">SisGerArq</h2>
-      <div class="sheet">
-        <div class="story">
-          <p class="lead">O arquivo de papel que responde onde está cada documento</p>
-          <p>Cada documento é escaneado, cadastrado e recebe um endereço: armário, gaveta e pasta. Quando uma pasta enche, o sistema indica a próxima e cria o que faltar.</p>
-          <p>Nasceu da rotina do meu setor: sou servidor público em Bayeux há 12 anos e respondo pelo arquivo do Cadastro Único.</p>
-          <p>A versão 3 refez o sistema por dentro e trocou o SQLite por um PostgreSQL na rede, usado por todos os computadores do setor.</p>
-          <dl class="facts">
-            <dt>Feito com</dt><dd>C#, .NET 10, WinForms, EF Core e PostgreSQL</dd>
-            <dt>Arquitetura</dt><dd>DDD em camadas, com MVP nas telas</dd>
-            <dt>Desde</dt><dd>junho de 2024</dd>
-            <dt>Versão atual</dt><dd>3.0.0, de dezembro de 2026</dd>
-            <dt>Código</dt><dd>repositório privado</dd>
-          </dl>
-        </div>
-        <div class="demo storage">
-          <h3>Guarde documentos e veja o endereço</h3>
-          <div class="storage-armario" aria-hidden="true"></div>
-          <div role="status">
-            <p class="address"></p>
-            <p class="address-note"></p>
-          </div>
-          <div class="actions">
-            <button class="button" type="button" data-add="1">Guardar um documento</button>
-            <button class="button button-quiet" type="button" data-add="10">Guardar dez</button>
-          </div>
-          <p class="note">Versão simplificada da regra do sistema, com oito documentos por pasta.</p>
-        </div>
-        <a class="back" href="#top">Voltar à estante</a>
-      </div>
-    </section>
+    <!-- Selo das lombadas: as iniciais dos dois nomes, espelhadas como no fim da página. -->
+    <svg class="visually-hidden" aria-hidden="true">
+      <symbol id="imprint" viewBox="0 0 100 200">
+        <rect width="100" height="100" fill="#F6BDB6"/><rect y="100" width="100" height="100" fill="#430F2A"/>
+        <text x="50" y="100" fill="#430F2A">B</text>
+        <g transform="translate(0 200) scale(1 -1)"><text x="50" y="100" fill="#F6BDB6">E</text></g>
+      </symbol>
+    </svg>
 
-    <section class="volume" id="churrascator" style="--cover:var(--tomato);--on-cover:#fff">
-      <h2 class="display volume-spine">Churrascator</h2>
-      <div class="sheet sheet-stacked">
-        <div class="story">
-          <p class="lead">Quanto comprar, quanto custa e quanto cada um paga</p>
-          <p>Aplicativo Android para organizar churrasco entre amigos, sem conta, sem internet e sem anúncio. Você diz quem vai e monta o cardápio. Ele calcula a compra, divide a conta e escreve o resumo para o grupo do WhatsApp.</p>
-          <p>Quem não bebe não paga a cerveja, e quem não come carne não paga a picanha. A conta é feita em centavos inteiros, para a soma das partes bater com o total.</p>
-          <dl class="facts">
-            <dt>Feito com</dt><dd>Kotlin, Jetpack Compose, Room e Hilt</dd>
-            <dt>Catálogo</dt><dd>88 itens</dd>
-            <dt>Testes</dt><dd>49 testes unitários</dd>
-            <dt>Versão atual</dt><dd>1.0.0, de dezembro de 2026</dd>
-            <dt>Código</dt><dd>repositório privado</dd>
-          </dl>
-        </div>
-        <form class="demo barbecue">
-          <h3>Monte um churrasco</h3>
-          <div>
-            <div class="stepper"><label for="meat-drink">Comem carne e bebem</label><input id="meat-drink" type="number" min="0" max="40" value="2" inputmode="numeric"></div>
-            <div class="stepper"><label for="meat-only">Comem carne e não bebem</label><input id="meat-only" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
-            <div class="stepper"><label for="veg-drink">Vegetarianos que bebem</label><input id="veg-drink" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
-            <div class="stepper"><label for="kids">Crianças, que não pagam</label><input id="kids" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
-            <div class="stepper"><label for="hours">Horas de churrasco</label><input id="hours" type="number" min="2" max="10" value="4" inputmode="numeric"></div>
-          </div>
-          <div class="receipt"></div>
-          <p class="receipt-status visually-hidden" role="status"></p>
-          <p class="note">Mesmas fórmulas do aplicativo, com quatro dos 88 itens e preços de exemplo.</p>
-        </form>
-        <a class="back" href="#top">Voltar à estante</a>
-      </div>
-    </section>
+    <header class="bookcase">
+      <h1 class="display name">Bruno Brunnett</h1>
+      <div class="board"></div>
+      <p class="intro">Cuido do arquivo do Cadastro Único em Bayeux, na Paraíba, e escrevi o sistema que diz onde cada documento está. Estudo Ciência da Computação na UFPB, com foco em C# e IA para jogos.</p>
 
-    <section class="volume" id="dev-skills" style="--cover:var(--teal);--on-cover:#fff">
-      <h2 class="display volume-spine">dev-skills</h2>
-      <div class="sheet">
-        <div class="story">
-          <p class="lead">As regras que os agentes de IA seguem nos meus projetos</p>
-          <p>Três plugins para o Claude Code e outros agentes que leem SKILL.md. Cada um cuida de uma parte e funciona sozinho.</p>
-          <p>O SisGerArq segue dois deles: o de governança e o de arquitetura.</p>
-          <dl class="facts">
-            <dt>Feito com</dt><dd>Markdown e Python</dd>
-            <dt>Licença</dt><dd>MIT</dd>
-            <dt>Código</dt><dd><a href="https://github.com/EvilLink/dev-skills">github.com/EvilLink/dev-skills</a></dd>
-          </dl>
-        </div>
-        <div class="plugins">
-          <dl>
-            <dt>regras-de-projeto</dt>
-            <dd>Como o trabalho anda no repositório: proposta, lote, registro e avanço contado por script. Nada muda sem o ok de quem pediu.</dd>
-            <dt>arquitetura-ddd-n-layered</dt>
-            <dd>Camadas, dependências e decisões de um DDD pragmático, para qualquer linguagem.</dd>
-            <dt>regras-de-tdd</dt>
-            <dd>Lê o repositório e escreve nele as regras de teste daquele projeto.</dd>
-          </dl>
-          <h3>Para instalar no Claude Code</h3>
-          <div class="command">
-            <code>claude plugin marketplace add <span>EvilLink/dev-skills</span></code>
-            <button class="button" type="button" data-copy>Copiar</button>
+      <!-- Item novo: acrescente-o na lista do livro e crie a tela dele (veja o começo do build.py).
+           Grupo novo: copie um .book, dê a ele o próximo --floor (o andar, de cima para baixo) e aumente o --groups no shelf.css. -->
+      <nav class="shelves" aria-label="Livros da estante">
+        <div class="book" style="--floor:0;--cover:var(--tomato);--cover-deep:var(--tomato-deep);--on-cover:#fff;--tall:1;--title:.118">
+          <div class="book-body">
+            <button class="spine" type="button" aria-expanded="false" aria-controls="book-systems"><span class="display">Sistemas</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+            <div class="page" id="book-systems" tabindex="-1">
+              <p class="display">Sistemas</p>
+              <p class="page-text">Um sistema para Windows, um aplicativo Android e regras para agentes de IA.</p>
+              <ul>
+                <li><a href="sisgerarq.html">SisGerArq</a> <span>Windows, em C#</span></li>
+                <li><a href="churrascator.html">Churrascator</a> <span>Android, em Kotlin</span></li>
+                <li><a href="dev-skills.html">dev-skills</a> <span>Plugins para agentes de IA</span></li>
+              </ul>
+              <button class="page-close" type="button">Fechar o livro</button>
+            </div>
+            <div class="cover" aria-hidden="true">
+              <div class="cover-outside"><span class="display">Sistemas</span></div>
+              <div class="cover-inside rays">
+                <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax slice" stroke="#430F2A" stroke-width="6" stroke-linejoin="round">
+                  <path d="M0 0V16.500L4.200 12.900 6.900 19.200 9.600 18 6.900 11.900H12Z" transform="translate(120 246) rotate(-157.400) scale(8.400)" fill="#FFFAF8" stroke-width=".780"/>
+                  <path d="M22 346L44 282 80 242 110 232 152 234 188 268 218 346Z" fill="#7C1638"/>
+                  <path d="M80 242L102 272 84 346H22L44 282Z" fill="#A8345A"/>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
-        <a class="back" href="#top">Voltar à estante</a>
-      </div>
-    </section>
 
-    <!-- Pilha de livros deitados: a lombada de cada um é a própria faixa. -->
-    <div class="pile">
-      <section class="lying-book" id="computacao" style="--cover:var(--teal);--on-cover:#fff;--from:3%;--to:5%">
-        <h2 class="display">Computação</h2>
-        <p>Estou no 7º período de Ciência da Computação na UFPB. O foco é C# e IA para jogos.</p>
-      </section>
-      <section class="lying-book" id="religioes" style="--cover:var(--mustard);--on-cover:var(--wine);--from:0%;--to:2%">
-        <h2 class="display">Ciências das Religiões</h2>
-        <p>Sou graduado e mestre em Ciências das Religiões, também pela UFPB.</p>
-      </section>
-      <section class="lying-book" id="voz" style="--cover:var(--tomato);--on-cover:#fff;--from:5%;--to:0%">
-        <h2 class="display">Voz</h2>
-        <p>Sou músico, e o meu instrumento é a voz.</p>
-      </section>
-      <section class="lying-book" id="jogos" style="--cover:var(--plum);--on-cover:#fff;--from:1%;--to:3%">
-        <h2 class="display">Jogos</h2>
-        <p>Jogo há mais de três décadas. Hoje estudo também o outro lado da tela: a IA que controla os personagens.</p>
-      </section>
-    </div>
-    <div class="board"></div>
+        <div class="book" style="--floor:1;--cover:var(--mustard);--cover-deep:var(--mustard-deep);--on-cover:var(--wine);--tall:.93;--title:.118">
+          <div class="book-body">
+            <button class="spine" type="button" aria-expanded="false" aria-controls="book-studies"><span class="display">Estudos</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+            <div class="page" id="book-studies" tabindex="-1">
+              <p class="display">Estudos</p>
+              <p class="page-text">Duas áreas na mesma universidade, a UFPB.</p>
+              <ul>
+                <li><a href="computacao.html">Computação</a> <span>Graduação, 7º período</span></li>
+                <li><a href="religioes.html">Ciências das Religiões</a> <span>Graduação e mestrado</span></li>
+              </ul>
+              <button class="page-close" type="button">Fechar o livro</button>
+            </div>
+            <div class="cover" aria-hidden="true">
+              <div class="cover-outside"><span class="display">Estudos</span></div>
+              <div class="cover-inside">
+                <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMid slice" stroke="#430F2A" stroke-width="5">
+                  <circle cx="120" cy="186" r="98" fill="#FAD27C" stroke="none"/>
+                  <path d="M36 186L120 126 204 186Z" fill="#FFFAF8"/>
+                  <path d="M54 186L120 142 186 186M74 186L120 157 166 186" fill="none" stroke-width="3"/>
+                  <path d="M20 188L120 114 220 188" fill="none" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+                  <path d="M20 188L120 114 220 188" fill="none" stroke="#12696B" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+                  <path d="M44 202h27v86H44zM169 202h27v86h-27z" fill="#D93A26"/><path d="M85 202h27v86H85z" fill="#12696B"/><path d="M128 202h27v86h-27z" fill="#7C1638"/>
+                  <path d="M44 218h27M85 218h27M128 218h27M169 218h27M44 272h27M85 272h27M128 272h27M169 272h27" stroke-width="4"/>
+                  <path d="M34 188h172v15H34zM28 288h184v17H28zM14 305h212v22H14z" fill="#FFFAF8"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book" style="--floor:2;--cover:var(--teal);--cover-deep:var(--teal-deep);--on-cover:#fff;--tall:.97;--title:.086">
+          <div class="book-body">
+            <button class="spine" type="button" aria-expanded="false" aria-controls="book-off-hours"><span class="display">Fora do<br>expediente</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+            <div class="page" id="book-off-hours" tabindex="-1">
+              <p class="display">Fora do expediente</p>
+              <p class="page-text">O que eu faço quando não estou trabalhando: canto e jogo.</p>
+              <ul>
+                <li><a href="voz.html">Voz</a> <span>Músico vocalista</span></li>
+                <li><a href="jogos.html">Jogos</a> <span>Há mais de três décadas</span></li>
+              </ul>
+              <button class="page-close" type="button">Fechar o livro</button>
+            </div>
+            <div class="cover" aria-hidden="true">
+              <div class="cover-outside"><span class="display">Fora do<br>expediente</span></div>
+              <div class="cover-inside">
+                <svg viewBox="20 -30 560 793" preserveAspectRatio="xMidYMid slice" stroke="#430F2A" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M300 418C300 350 210 372 196 320S330 262 404 286 520 262 508 214" fill="none" stroke-width="32"/>
+                  <path d="M300 418C300 350 210 372 196 320S330 262 404 286 520 262 508 214" fill="none" stroke="#FFFAF8" stroke-width="13"/>
+                  <g transform="rotate(24 508 190)"><path d="M484 118h48l-9 108h-30z" fill="#FFFAF8"/><circle cx="508" cy="70" r="44" fill="#F4B03A"/><path d="M474 100h68v22h-68z" fill="#FFFAF8"/></g>
+                  <path d="M170 410h260c74 0 118 46 118 106 0 58-40 98-92 98-36 0-58-18-80-44H224c-22 26-44 44-80 44-52 0-92-40-92-98 0-60 44-106 118-106z" fill="#FFFAF8"/>
+                  <path d="M134 480h30v26h26v30h-26v26h-30v-26h-26v-30h26z" fill="#430F2A" stroke="none"/>
+                  <path d="M252 522l32-15M314 522l32-15" stroke-width="17"/>
+                  <circle cx="420" cy="542" r="25" fill="#D93A26" stroke-width="11"/><circle cx="474" cy="498" r="25" fill="#D93A26" stroke-width="11"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book" style="--floor:3;--cover:var(--plum);--cover-deep:var(--plum-deep);--on-cover:var(--wall);--tall:.9;--title:.118">
+          <div class="book-body">
+            <button class="spine" type="button" aria-expanded="false" aria-controls="book-contact"><span class="display">Contato</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
+            <div class="page" id="book-contact" tabindex="-1">
+              <p class="display">Contato</p>
+              <p class="page-text">O que é público está no GitHub, e é por lá que a gente conversa.</p>
+              <ul>
+                <li><a href="https://github.com/EvilLink">GitHub</a> <span>github.com/EvilLink</span></li>
+              </ul>
+              <button class="page-close" type="button">Fechar o livro</button>
+            </div>
+            <div class="cover" aria-hidden="true">
+              <div class="cover-outside"><span class="display">Contato</span></div>
+              <div class="cover-inside">
+                <svg viewBox="0 0 240 340" preserveAspectRatio="xMidYMax slice" stroke="#430F2A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M0 306h240v40H0z" fill="#560C26" stroke="none"/>
+                  <path d="M113 232h15v84h-15zM88 312h65v13H88z" fill="#F6BDB6"/>
+                  <path d="M46 214C34 132 68 84 120 84S206 132 194 214C192 230 182 238 168 238H72C58 238 48 230 46 214Z" fill="#F4B03A"/>
+                  <path d="M66 210C56 144 84 104 120 104S184 144 174 210C173 220 166 224 158 224H82C74 224 67 220 66 210Z" fill="#A92817"/>
+                  <rect x="96" y="142" width="58" height="72" rx="7" fill="#FFFAF8"/><path d="M106 152h38v13h-38z" fill="#12696B" stroke-width="4"/>
+                  <path d="M111 178h.1M125 178h.1M139 178h.1M111 190h.1M125 190h.1M139 190h.1M111 202h.1M125 202h.1M139 202h.1" stroke-width="7.500"/>
+                  <path d="M86 206c-14 8 4 14-4 22s-14 0-8 12" fill="none" stroke-width="4"/>
+                  <path d="M80 150c-7 14-7 42 0 56" fill="none" stroke-width="15"/><path d="M80 150c-7 14-7 42 0 56" fill="none" stroke="#FFFAF8" stroke-width="6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- O último andar é só enfeite: livros sem título e um mandacaru. -->
+        <svg class="shelf-decor" viewBox="0 0 480 130" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+          <path fill="#DF8D84" d="M2 26h24v104H2zM54 40h20v90H54zM102 20h28v110h-28zM190 112h138v18H190z"/>
+          <path fill="#D67F76" d="M28 46h24v84H28zM76 30h24v100H76zM200 94h112v18H200z"/>
+          <path fill="#DF8D84" d="M133 45l20-4 16 86-20 3z"/>
+          <g fill="none" stroke="#12696B" stroke-linecap="round" stroke-linejoin="round"><path d="M404 92V36" stroke-width="18"/><path d="M404 72h-19V52M404 62h18V40" stroke-width="11"/></g>
+          <circle cx="404" cy="25" r="5.500" fill="#FFFAF8"/>
+          <path fill="#D93A26" d="M383 94h42l-5 36h-32z"/><path fill="#A92817" d="M379 88h50v11h-50z"/>
+        </svg>
+      </nav>
+      <p class="empty-hint">Escolha um livro da estante.</p>
+      <div class="board"></div>
+    </header>
   </main>
 
   <footer class="mirror" id="contato">

@@ -1,0 +1,57 @@
+/* Churrascator: convidados e cupom. */
+
+.stepper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--quiet-deep);
+}
+.stepper-control { display: grid; grid-template-columns: 2.75rem 3.2rem 2.75rem; }
+.stepper input {
+  width: 3.2rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.stepper input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.stepper button {
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--quiet);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.stepper button:hover { background: var(--quiet-deep); }
+
+.receipt {
+  padding: 1.4rem clamp(1rem, 4vw, 1.5rem) 2rem;
+  background: #FFEFB8;
+  font-variant-numeric: tabular-nums;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 50% 100% / 18px 9px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 50% 100% / 18px 9px repeat-x;
+}
+.receipt table { width: 100%; border-collapse: collapse; }
+.receipt caption { padding-bottom: .4rem; font-weight: 700; text-align: left; }
+.receipt th { font-weight: 400; text-align: left; }
+.receipt td { padding-left: .8rem; text-align: right; white-space: nowrap; }
+.receipt th, .receipt td { padding-block: .16rem; vertical-align: baseline; }
+.receipt table + table { margin-top: 1.1rem; }
+.receipt .total {
+  background: repeating-linear-gradient(90deg, var(--wine-soft) 0 7px, transparent 7px 12px) 0 .4rem / 100% 2px no-repeat;
+}
+.receipt .total > * { padding-top: .85rem; font-weight: 700; }

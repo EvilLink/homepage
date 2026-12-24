@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Gerado pelo build.py a partir de pages/ e sections/. Não edite aqui: a próxima geração apaga a mudança. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Churrascator | Bruno Brunnett</title>
+  <meta name="description" content="Quanto comprar, quanto custa e quanto cada um paga. Aplicativo Android em Kotlin para organizar churrasco entre amigos.">
+  <meta property="og:title" content="Churrascator | Bruno Brunnett">
+  <meta property="og:description" content="Quanto comprar, quanto custa e quanto cada um paga.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6BDB6">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&amp;family=Rubik:wght@300..900&amp;display=swap">
+  <link rel="stylesheet" href="sections/shared/base.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="sections/shared/base.js" defer></script>
+  <link rel="stylesheet" href="sections/shared/screen.css">
+  <link rel="stylesheet" href="sections/churrascator/churrascator.css">
+  <script src="sections/churrascator/churrascator.js" defer></script>
+</head>
+<body>
+  <header class="screen-top">
+    <a class="display" href="index.html" aria-label="Bruno Brunnett, página inicial">Bruno Brunnett</a>
+    <a class="screen-back" href="index.html" aria-label="Voltar à estante">Voltar<span> à estante</span></a>
+  </header>
+  <div class="board"></div>
+
+  <main>
+    <section class="volume" style="--cover:var(--tomato);--on-cover:#fff">
+      <h1 class="display volume-spine">Churrascator</h1>
+      <div class="sheet sheet-stacked">
+        <div class="story">
+          <p class="lead">Quanto comprar, quanto custa e quanto cada um paga</p>
+          <p>Aplicativo Android para organizar churrasco entre amigos, sem conta, sem internet e sem anúncio. Você diz quem vai e monta o cardápio. Ele calcula a compra, divide a conta e escreve o resumo para o grupo do WhatsApp.</p>
+          <p>Quem não bebe não paga a cerveja, e quem não come carne não paga a picanha. A conta é feita em centavos inteiros, para a soma das partes bater com o total.</p>
+          <dl class="facts">
+            <dt>Feito com</dt><dd>Kotlin, Jetpack Compose, Room e Hilt</dd>
+            <dt>Catálogo</dt><dd>88 itens</dd>
+            <dt>Testes</dt><dd>49 testes unitários</dd>
+            <dt>Versão atual</dt><dd>1.0.0, de dezembro de 2026</dd>
+            <dt>Código</dt><dd>repositório privado</dd>
+          </dl>
+        </div>
+        <form class="demo barbecue">
+          <h2>Monte um churrasco</h2>
+          <div>
+            <div class="stepper"><label for="meat-drink">Comem carne e bebem</label><input id="meat-drink" type="number" min="0" max="40" value="2" inputmode="numeric"></div>
+            <div class="stepper"><label for="meat-only">Comem carne e não bebem</label><input id="meat-only" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
+            <div class="stepper"><label for="veg-drink">Vegetarianos que bebem</label><input id="veg-drink" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
+            <div class="stepper"><label for="kids">Crianças, que não pagam</label><input id="kids" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
+            <div class="stepper"><label for="hours">Horas de churrasco</label><input id="hours" type="number" min="2" max="10" value="4" inputmode="numeric"></div>
+          </div>
+          <div class="receipt"></div>
+          <p class="receipt-status visually-hidden" role="status"></p>
+          <p class="note">Mesmas fórmulas do aplicativo, com quatro dos 88 itens e preços de exemplo.</p>
+        </form>
+        <a class="back" href="index.html">Voltar à estante</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

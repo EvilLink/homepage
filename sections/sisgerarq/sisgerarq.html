@@ -1,0 +1,32 @@
+<section class="volume" style="--cover:var(--mustard);--on-cover:var(--wine)">
+  <h1 class="display volume-spine">SisGerArq</h1>
+  <div class="sheet">
+    <div class="story">
+      <p class="lead">O arquivo de papel que responde onde está cada documento</p>
+      <p>Cada documento é escaneado, cadastrado e recebe um endereço: armário, gaveta e pasta. Quando uma pasta enche, o sistema indica a próxima e cria o que faltar.</p>
+      <p>Nasceu da rotina do meu setor: sou servidor público em Bayeux há 12 anos e respondo pelo arquivo do Cadastro Único.</p>
+      <p>A versão 3 refez o sistema por dentro e trocou o SQLite por um PostgreSQL na rede, usado por todos os computadores do setor.</p>
+      <dl class="facts">
+        <dt>Feito com</dt><dd>C#, .NET 10, WinForms, EF Core e PostgreSQL</dd>
+        <dt>Arquitetura</dt><dd>DDD em camadas, com MVP nas telas</dd>
+        <dt>Desde</dt><dd>junho de 2024</dd>
+        <dt>Versão atual</dt><dd>3.0.0, de dezembro de 2026</dd>
+        <dt>Código</dt><dd>repositório privado</dd>
+      </dl>
+    </div>
+    <div class="demo storage">
+      <h2>Guarde documentos e veja o endereço</h2>
+      <div class="storage-armario" aria-hidden="true"></div>
+      <div role="status">
+        <p class="address"></p>
+        <p class="address-note"></p>
+      </div>
+      <div class="actions">
+        <button class="button" type="button" data-add="1">Guardar um documento</button>
+        <button class="button button-quiet" type="button" data-add="10">Guardar dez</button>
+      </div>
+      <p class="note">Versão simplificada da regra do sistema, com oito documentos por pasta.</p>
+    </div>
+    <a class="back" href="index.html">Voltar à estante</a>
+  </div>
+</section>

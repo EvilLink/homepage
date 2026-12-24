@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Gerado pelo build.py a partir de pages/ e sections/. Não edite aqui: a próxima geração apaga a mudança. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>SisGerArq | Bruno Brunnett</title>
+  <meta name="description" content="O arquivo de papel que responde onde está cada documento. Sistema para Windows em C#, .NET 10 e PostgreSQL.">
+  <meta property="og:title" content="SisGerArq | Bruno Brunnett">
+  <meta property="og:description" content="O arquivo de papel que responde onde está cada documento.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6BDB6">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&amp;family=Rubik:wght@300..900&amp;display=swap">
+  <link rel="stylesheet" href="sections/shared/base.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="sections/shared/base.js" defer></script>
+  <link rel="stylesheet" href="sections/shared/screen.css">
+  <link rel="stylesheet" href="sections/sisgerarq/sisgerarq.css">
+  <script src="sections/sisgerarq/sisgerarq.js" defer></script>
+</head>
+<body>
+  <header class="screen-top">
+    <a class="display" href="index.html" aria-label="Bruno Brunnett, página inicial">Bruno Brunnett</a>
+    <a class="screen-back" href="index.html" aria-label="Voltar à estante">Voltar<span> à estante</span></a>
+  </header>
+  <div class="board"></div>
+
+  <main>
+    <section class="volume" style="--cover:var(--mustard);--on-cover:var(--wine)">
+      <h1 class="display volume-spine">SisGerArq</h1>
+      <div class="sheet">
+        <div class="story">
+          <p class="lead">O arquivo de papel que responde onde está cada documento</p>
+          <p>Cada documento é escaneado, cadastrado e recebe um endereço: armário, gaveta e pasta. Quando uma pasta enche, o sistema indica a próxima e cria o que faltar.</p>
+          <p>Nasceu da rotina do meu setor: sou servidor público em Bayeux há 12 anos e respondo pelo arquivo do Cadastro Único.</p>
+          <p>A versão 3 refez o sistema por dentro e trocou o SQLite por um PostgreSQL na rede, usado por todos os computadores do setor.</p>
+          <dl class="facts">
+            <dt>Feito com</dt><dd>C#, .NET 10, WinForms, EF Core e PostgreSQL</dd>
+            <dt>Arquitetura</dt><dd>DDD em camadas, com MVP nas telas</dd>
+            <dt>Desde</dt><dd>junho de 2024</dd>
+            <dt>Versão atual</dt><dd>3.0.0, de dezembro de 2026</dd>
+            <dt>Código</dt><dd>repositório privado</dd>
+          </dl>
+        </div>
+        <div class="demo storage">
+          <h2>Guarde documentos e veja o endereço</h2>
+          <div class="storage-armario" aria-hidden="true"></div>
+          <div role="status">
+            <p class="address"></p>
+            <p class="address-note"></p>
+          </div>
+          <div class="actions">
+            <button class="button" type="button" data-add="1">Guardar um documento</button>
+            <button class="button button-quiet" type="button" data-add="10">Guardar dez</button>
+          </div>
+          <p class="note">Versão simplificada da regra do sistema, com oito documentos por pasta.</p>
+        </div>
+        <a class="back" href="index.html">Voltar à estante</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

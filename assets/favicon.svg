@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- O selo das lombadas: B em pé e E espelhado, dos nomes Brunnett e EvilLink. -->
+  <path d="M0 0h32v16H0z" fill="#F6BDB6"/>
+  <path d="M0 16h32v16H0z" fill="#430F2A"/>
+  <path d="M8 3h11.500a4 4 0 0 1 2.600 7 3.800 3.800 0 0 1-1.600 6H8zm5 3.200v1.900h4.600a.95.95 0 0 0 0-1.900zm0 4.900v1.900h5.100a.95.95 0 0 0 0-1.900z" fill="#430F2A" fill-rule="evenodd"/>
+  <path d="M8 16h16v3.300H13v1.700h9.500v3H13v1.700h11V29H8z" fill="#F6BDB6"/>
+</svg>

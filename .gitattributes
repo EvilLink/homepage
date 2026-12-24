@@ -1,0 +1,2 @@
+# Fim de linha LF em todo lugar, como o build.py grava: sem isto, no Windows as páginas geradas aparecem como alteradas.
+* text=auto eol=lf

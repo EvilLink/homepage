@@ -1,0 +1,65 @@
+/* O fim da página: BRUNNETT e EVILLINK se invertem. */
+
+.mirror {
+  --top: var(--wall);
+  --bottom: var(--wine);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  min-height: min(100svh, 54rem);
+}
+.mirror.is-flipped { --top: var(--wine); --bottom: var(--wall); }
+.mirror::before, .mirror::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  height: 50%;
+  transition: background-color .7s .15s;
+}
+.mirror::before { top: 0; background-color: var(--top); }
+.mirror::after { bottom: 0; background-color: var(--bottom); }
+
+.mirror-half { display: grid; gap: 1.3rem; padding: clamp(1.8rem, 6svh, 3.8rem) var(--gutter); transition: color .5s .2s; }
+.mirror-top { align-content: start; justify-items: start; color: var(--bottom); }
+.mirror-bottom { align-content: end; justify-items: end; color: var(--top); }
+.mirror p { max-width: 27em; font-size: clamp(1.1rem, 1.5vw, 1.45rem); font-weight: 500; line-height: 1.42; text-wrap: pretty; }
+
+/* Cada nome fica do lado dele, e os dois trocam de lugar quando a página vira. */
+.mirror-top .about-evillink, .mirror-bottom .about-bruno,
+.is-flipped .mirror-top .about-bruno, .is-flipped .mirror-bottom .about-evillink { display: none; }
+.is-flipped .mirror-top .about-evillink, .is-flipped .mirror-bottom .about-bruno { display: block; }
+
+.mirror-letters {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  padding: 0 calc(var(--gutter) - var(--content) * .0078) 0 calc(var(--gutter) - var(--content) * .0151);
+  cursor: default;
+}
+.mirror-pair {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: perspective(900px) rotateX(var(--turn, 0deg));
+  transition: transform .75s cubic-bezier(.3, .9, .25, 1) var(--wave, 0ms);
+}
+.mirror-pair text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle; }
+.is-flipped .mirror-pair { --turn: 180deg; }
+.mirror-pair.is-turned { --turn: 180deg; transition-delay: 0ms; }
+.is-flipped .mirror-pair.is-turned { --turn: 0deg; }
+
+.mirror-flip {
+  padding: .85rem 1.4rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--bottom);
+  color: var(--top);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .5s .2s, color .5s .2s;
+}
+.mirror-link { font-size: clamp(1.1rem, 1.5vw, 1.45rem); font-weight: 600; }
+.mirror-link:hover { text-decoration-thickness: .16em; }

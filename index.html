@@ -35,9 +35,10 @@
     <div class="board"></div>
     <p class="intro">Cuido do arquivo do Cadastro Único em Bayeux, na Paraíba, e escrevi o sistema que diz onde cada documento está. Estudo Ciência da Computação na UFPB, com foco em C# e IA para jogos.</p>
 
-    <!-- Projeto novo: acrescente um item na lista do livro e a seção dele no main. Grupo novo: copie um .book. -->
-    <nav class="shelf" aria-label="Livros da estante">
-      <div class="book" style="--cover:var(--tomato);--cover-deep:var(--tomato-deep);--on-cover:#fff;--tall:1;--title:.111">
+    <!-- Projeto novo: acrescente um item na lista do livro e a seção dele no main.
+         Grupo novo: copie um .book, dê a ele o próximo --floor (o andar, de cima para baixo) e aumente o --groups no style.css. -->
+    <nav class="shelves" aria-label="Livros da estante">
+      <div class="book" style="--floor:0;--cover:var(--tomato);--cover-deep:var(--tomato-deep);--on-cover:#fff;--tall:1;--title:.118">
         <div class="book-body">
           <button class="spine" type="button" aria-expanded="false" aria-controls="book-systems"><span class="display">Sistemas</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
           <div class="page" id="book-systems" tabindex="-1">
@@ -63,7 +64,7 @@
         </div>
       </div>
 
-      <div class="book" style="--cover:var(--mustard);--cover-deep:var(--mustard-deep);--on-cover:var(--wine);--tall:.93;--title:.115">
+      <div class="book" style="--floor:1;--cover:var(--mustard);--cover-deep:var(--mustard-deep);--on-cover:var(--wine);--tall:.93;--title:.118">
         <div class="book-body">
           <button class="spine" type="button" aria-expanded="false" aria-controls="book-studies"><span class="display">Estudos</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
           <div class="page" id="book-studies" tabindex="-1">
@@ -93,7 +94,7 @@
         </div>
       </div>
 
-      <div class="book" style="--cover:var(--teal);--cover-deep:var(--teal-deep);--on-cover:#fff;--tall:.97;--title:.085">
+      <div class="book" style="--floor:2;--cover:var(--teal);--cover-deep:var(--teal-deep);--on-cover:#fff;--tall:.97;--title:.086">
         <div class="book-body">
           <button class="spine" type="button" aria-expanded="false" aria-controls="book-off-hours"><span class="display">Fora do<br>expediente</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
           <div class="page" id="book-off-hours" tabindex="-1">
@@ -122,7 +123,7 @@
         </div>
       </div>
 
-      <div class="book" style="--cover:var(--plum);--cover-deep:var(--plum-deep);--on-cover:var(--wall);--tall:.9;--title:.109">
+      <div class="book" style="--floor:3;--cover:var(--plum);--cover-deep:var(--plum-deep);--on-cover:var(--wall);--tall:.9;--title:.118">
         <div class="book-body">
           <button class="spine" type="button" aria-expanded="false" aria-controls="book-contact"><span class="display">Contato</span><svg class="imprint" aria-hidden="true"><use href="#imprint"/></svg></button>
           <div class="page" id="book-contact" tabindex="-1">
@@ -151,16 +152,18 @@
         </div>
       </div>
 
-      <svg class="shelf-extras" viewBox="0 0 300 320" aria-hidden="true">
-        <g fill="#EFA79F"><path d="M0 70h30v250H0zM66 44h38v276H66zM140 96h26v224h-26z"/></g>
-        <g fill="#E9958C"><path d="M32 96h32v224H32zM106 78h32v242h-32z"/></g>
-        <path fill="#EFA79F" d="M168 112l28-5 34 210-28 3z"/>
-        <g fill="none" stroke="#12696B" stroke-linecap="round" stroke-linejoin="round"><path d="M262 262V150" stroke-width="26"/><path d="M262 222h-26v-30M262 200h25v-34" stroke-width="16"/></g>
-        <circle cx="262" cy="134" r="8" fill="#FFFAF8"/>
-        <path fill="#D93A26" d="M232 262h60l-8 58h-44z"/><path fill="#A92817" d="M228 254h68v16h-68z"/>
+      <!-- O último andar é só enfeite: livros sem título e um mandacaru. -->
+      <svg class="shelf-decor" viewBox="0 0 480 130" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+        <path fill="#DF8D84" d="M2 26h24v104H2zM54 40h20v90H54zM102 20h28v110h-28zM190 112h138v18H190z"/>
+        <path fill="#D67F76" d="M28 46h24v84H28zM76 30h24v100H76zM200 94h112v18H200z"/>
+        <path fill="#DF8D84" d="M133 45l20-4 16 86-20 3z"/>
+        <g fill="none" stroke="#12696B" stroke-linecap="round" stroke-linejoin="round"><path d="M404 92V36" stroke-width="18"/><path d="M404 72h-19V52M404 62h18V40" stroke-width="11"/></g>
+        <circle cx="404" cy="25" r="5.500" fill="#FFFAF8"/>
+        <path fill="#D93A26" d="M383 94h42l-5 36h-32z"/><path fill="#A92817" d="M379 88h50v11h-50z"/>
       </svg>
     </nav>
-    <div class="board shelf-board"></div>
+    <p class="empty-hint">Escolha um livro da estante.</p>
+    <div class="board"></div>
   </header>
 
   <main>

@@ -28,11 +28,12 @@ for (const book of books) {
   book.addEventListener('click', event => {
     if (event.target.closest('a')) return;
     const isOpen = book.classList.contains('is-open');
-    if (isOpen && !event.target.closest('.spine, .page-close, .cover')) return;
+    // Aberto, o livro volta pelo botão, pela capa, pela lombada ou pelo vão que ele deixou na estante.
+    if (isOpen && event.target !== book && !event.target.closest('.spine, .page-close, .cover')) return;
 
     visitorMoved = true;
     openBook(isOpen ? null : book);
-    // Em tela larga a lombada some quando o livro gira: o foco segue para a página e, ao fechar, volta para ela.
+    // Em tela larga a lombada some quando o livro se levanta: o foco segue para a página e, ao fechar, volta para ela.
     find(isOpen ? '.spine' : '.page', book).focus({ preventScroll: true });
   });
 }

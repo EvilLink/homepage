@@ -1,7 +1,8 @@
-/* Uma estante: o nome fica em pé na prateleira de cima, e cada livro da de baixo é um grupo que se abre. */
+/* Uma estante: o nome fica em pé em cima dela, e cada andar guarda um livro, que é um grupo e se abre. */
 
 :root {
   --wall: #F6BDB6;
+  --wall-deep: #EDA59D;
   --wine: #430F2A;
   --wine-soft: #7A3F56;
   --paper: #FFFAF8;
@@ -80,11 +81,14 @@ button, input { font: inherit; color: inherit; }
 
 /* ---------- Estante ---------- */
 
+/* Um livro deitado por andar, com o título na horizontal. As medidas do livro são:
+   --h, o comprimento da lombada (a altura do livro em pé); --d, a largura da página; --t, a espessura. */
 .bookcase {
-  display: grid;
-  grid-template: auto auto 1fr auto auto / minmax(0, 1fr);
-  min-height: max(100svh, 42rem);
-  padding-top: clamp(1.4rem, 5svh, 3.6rem);
+  --name-top: clamp(1.4rem, 5svh, 3.6rem);
+  --name-size: calc(var(--content) * .0918);
+  --plank: 12px;
+  --groups: 4; /* quantos livros: ao acrescentar um, mude só aqui e dê a ele o próximo --floor no HTML */
+  padding-top: var(--name-top);
   overflow-x: clip;
 }
 
@@ -92,7 +96,7 @@ button, input { font: inherit; color: inherit; }
    O recuo de .082em é o respiro que a fonte deixa antes do B. */
 .name {
   margin: 0 var(--gutter) -.1575em calc(var(--gutter) - .082em);
-  font-size: calc(var(--content) * .0918);
+  font-size: var(--name-size);
   white-space: nowrap;
   word-spacing: -.3em;
 }
@@ -105,49 +109,40 @@ button, input { font: inherit; color: inherit; }
   text-wrap: pretty;
 }
 
-/* --h: altura do livro. --d: largura da página. --t: espessura da lombada. */
-.shelf {
-  --h: clamp(22rem, min(48svh, 30vw), 32rem);
-  --d: calc(var(--h) * .7);
-  --t: calc(var(--h) * .225);
+/* O móvel é só fundo: duas laterais, as tábuas dos andares e o fundo mais escuro que a parede. */
+.shelves {
+  display: grid;
+  grid-auto-rows: var(--row);
   position: relative;
-  display: flex;
-  align-items: end;
-  gap: .3rem;
-  margin-inline: var(--gutter);
+  padding-inline: calc(var(--plank) + var(--pad));
+  background:
+    linear-gradient(90deg, var(--wine) var(--plank), transparent 0 calc(100% - var(--plank)), var(--wine) 0),
+    repeating-linear-gradient(transparent 0 calc(var(--row) - var(--plank)), var(--wine) 0 var(--row)) 0 0 / 100% calc(var(--planks) * var(--row)) no-repeat,
+    var(--wall-deep);
 }
-.shelf-extras {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-  height: calc(var(--h) * .74);
-}
-.shelf-board { margin-bottom: clamp(1.5rem, 6svh, 3.6rem); }
-
-.book { height: calc(var(--h) * var(--tall)); }
+.book { align-self: end; height: var(--t); margin-bottom: var(--plank); }
 
 .spine {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: center;
   width: 100%;
   height: 100%;
-  padding: calc(var(--h) * .075) 0 calc(var(--h) * .055);
+  padding: 0 6.500% 0 7%;
   border: 0;
   border-radius: 5px;
   background:
-    linear-gradient(var(--on-cover) 0 0) 0 4% / 100% 3px no-repeat,
-    linear-gradient(var(--on-cover) 0 0) 0 96.500% / 100% 3px no-repeat,
-    linear-gradient(90deg, var(--cover-deep) 0 7px, var(--cover) 0 calc(100% - 7px), var(--cover-deep) 0);
+    linear-gradient(var(--on-cover) 0 0) 3.500% 0 / 3px 100% no-repeat,
+    linear-gradient(var(--on-cover) 0 0) 96.500% 0 / 3px 100% no-repeat,
+    linear-gradient(var(--cover-deep) 0 6px, var(--cover) 0 calc(100% - 6px), var(--cover-deep) 0);
   color: var(--on-cover);
+  text-align: start;
   cursor: pointer;
 }
 .spine .display {
-  writing-mode: vertical-rl;
   font-size: calc(var(--h) * var(--title));
   line-height: .95;
-  text-align: start;
   white-space: nowrap;
 }
 .imprint { width: calc(var(--h) * .055); height: calc(var(--h) * .11); }
@@ -166,7 +161,7 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
 .page .display { font-size: clamp(1.05rem, calc(var(--d) * .078), 1.7rem); }
 .page-text { margin-top: .7rem; font-size: clamp(.9rem, calc(var(--d) * .053), 1.1rem); line-height: 1.4; }
 .page ul { display: grid; gap: calc(var(--d) * .035); margin-block: calc(var(--d) * .055) .7rem; }
-.page li a { font-weight: 700; font-size: clamp(1.05rem, calc(var(--d) * .07), 1.45rem); line-height: 1.15; }
+.page li a { display: inline-block; font-weight: 700; font-size: clamp(1.05rem, calc(var(--d) * .07), 1.45rem); line-height: 1.15; }
 .page li a:hover { text-decoration-thickness: .16em; }
 .page li span { display: block; color: var(--wine-soft); font-size: clamp(.85rem, calc(var(--d) * .049), 1rem); line-height: 1.35; }
 .page-close {
@@ -212,64 +207,117 @@ symbol text { font: 400 113px "Rubik Mono One", sans-serif; text-anchor: middle;
 }
 .rays { background: repeating-conic-gradient(from -6deg at 50% 69%, #E5563F 0 12deg, var(--tomato) 0 24deg); }
 
-/* Em tela larga, o livro gira para fora e abre no lugar, e os vizinhos abrem espaço.
-   Só transform muda: nada é recalculado durante o movimento, e a placa de vídeo faz tudo. */
-@media (min-width: 901px) {
-  /* O ponto de vista fica à direita dos livros, para a capa aparecer de lado e nunca de quina. */
-  .shelf { perspective: 2200px; perspective-origin: 108% 32%; }
-  .book, .book-body, .cover { transform-style: preserve-3d; will-change: transform; }
+/* Em tela larga a estante é uma coluna à esquerda, do nome até o chão. O livro escolhido sai para a direita,
+   fica em pé, gira e abre, sempre no mesmo lugar. Só translate, rotate e transform mudam: nada é recalculado
+   durante o movimento, e a placa de vídeo faz tudo. */
+@media (min-width: 1024px) {
+  .bookcase {
+    --ceiling: calc(var(--name-top) + var(--name-size) * .8425 + 14px);
+    --below: clamp(1.4rem, 5svh, 3.2rem);
+    --row: clamp(6.6rem, calc((100svh - var(--ceiling) - 14px - var(--below)) / (var(--groups) + 1)), 11.5rem);
+    --planks: var(--groups);
+    --h: clamp(22rem, min(calc(var(--row) * 3.3), 31.5vw), 34rem);
+    --d: calc(var(--h) * .7);
+    --t: calc(var(--h) * .2);
+    --pad: .9rem;
+    --case: calc(var(--h) + 2 * (var(--plank) + var(--pad)));
+    --gap: min(5rem, calc(var(--content) - var(--case) - 2 * var(--d)));
 
+    display: grid;
+    grid-template-columns: calc(var(--gutter) + var(--case) + var(--gap)) minmax(0, 1fr);
+    align-content: start;
+    min-height: 100svh;
+  }
+  .name, .bookcase .board { grid-column: 1 / -1; }
+  .intro { grid-area: 3 / 2; align-self: start; margin-left: 0; }
+
+  /* O ponto de vista fica no alto do móvel: de cada livro fechado se vê a lombada e um pouco da capa, por cima. */
+  .shelves {
+    grid-area: 3 / 1;
+    width: var(--case);
+    margin-left: var(--gutter);
+    perspective: 3400px;
+    perspective-origin: 50% 14%;
+  }
+  .shelf-decor { grid-row: calc(var(--groups) + 1); align-self: end; width: 100%; height: calc(var(--row) - 1.1rem); }
+
+  .book, .book-body, .cover { transform-style: preserve-3d; }
+  .book-body, .cover { will-change: translate, rotate, transform; }
+
+  /* --x e --y: o caminho do canto do livro, do andar dele até o pé da dobra no lugar de leitura. */
   .book {
+    --x: calc(var(--case) + var(--gap) + var(--d) - var(--plank) - var(--pad) - var(--h) * var(--tall));
+    --y: calc((var(--groups) - var(--floor)) * var(--row) + var(--plank) + var(--t));
     position: relative;
     z-index: 0;
-    flex: none;
-    width: var(--t);
-    transform: translate3d(0, 0, 0);
-    transition: transform .8s var(--ease), z-index 0s .7s;
+    grid-row: calc(var(--floor) + 1);
+    width: calc(var(--h) * var(--tall));
+    transition: z-index 0s .75s;
   }
-  .book.is-open {
-    z-index: 1;
-    transform: translate3d(calc(var(--d) - var(--t)), 0, 0);
-    transition: transform .8s var(--ease), z-index 0s;
-  }
-  .book.is-open ~ .book { transform: translate3d(calc(2 * var(--d) - var(--t)), 0, 0); }
+  .book.is-open { z-index: 1; transition: z-index 0s; }
 
-  /* O eixo é a dobra da capa: a borda direita da lombada. */
   .book-body {
     position: absolute;
     inset: 0;
-    transform-origin: 100% 50%;
-    transform: translateZ(0) rotateY(0deg);
-    transition: transform .7s .1s var(--ease);
+    transform-origin: 100% 0;
+    translate: 0 0;
+    rotate: 0deg;
+    transform: rotateX(0deg);
+    /* Na volta ele deita primeiro e sobe depois; na ida, sai deitado e só então se levanta.
+       Assim nunca passa por cima do nome. */
+    transition: translate .65s .2s var(--ease), rotate .5s .04s var(--ease), transform .5s .04s var(--ease);
   }
-  .is-open .book-body { transform: translateZ(0) rotateY(-90deg); transition-delay: 0s; }
+  .is-open .book-body {
+    translate: var(--x) var(--y);
+    rotate: 90deg;
+    transform: rotateX(-90deg);
+    transition: translate .7s var(--ease), rotate .55s .2s var(--ease), transform .55s .24s var(--ease);
+  }
 
   /* Com o livro aberto a lombada fica de quina: escondida, ela sai também da ordem do Tab. */
-  .is-open .spine { visibility: hidden; transition: visibility 0s .7s; }
+  .is-open .spine { visibility: hidden; transition: visibility 0s .8s; }
 
+  /* A página e a capa nascem deitadas em cima da lombada, presas pela dobra. Quando o livro termina
+     de se levantar, os giros se anulam e o texto fica reto. */
   .page, .cover {
     position: absolute;
     top: 0;
-    left: 100%;
+    left: 0;
     width: var(--d);
-    height: 100%;
-    transform-origin: 0 50%;
+    height: calc(var(--h) * var(--tall));
+    transform-origin: 0 0;
   }
-  .page { transform: rotateY(90deg); }
-  .cover { transform: rotateY(90deg) translateZ(1px); transition: transform .6s var(--ease); }
-  .is-open .cover { transform: rotateY(-90deg) translateZ(1px); transition: transform .85s .12s var(--ease); }
+  .page { visibility: hidden; transform: rotateX(90deg) rotateZ(-90deg); transition: visibility 0s .5s; }
+  .is-open .page { visibility: visible; transition: visibility 0s; }
+  .cover {
+    transform: rotateX(90deg) rotateZ(-90deg) rotateY(0deg) translateZ(1px);
+    transition: transform .4s var(--ease);
+  }
+  .is-open .cover {
+    transform: rotateX(90deg) rotateZ(-90deg) rotateY(-180deg) translateZ(1px);
+    transition: transform .7s .46s var(--ease);
+  }
 
-  .shelf-extras { display: none; }
+  /* O título da capa só aparece quando ela começa a virar: de topo, viraria um risco. */
+  .cover-outside .display { opacity: 0; transition: opacity .15s; }
+  .is-open .cover-outside .display { opacity: 1; transition: opacity .25s .25s; }
+
+  .empty-hint {
+    grid-area: 3 / 2;
+    align-self: end;
+    margin-bottom: 1.4rem;
+    font-size: 1.25rem;
+    opacity: 0;
+    pointer-events: none; /* invisível, ele ainda ficaria por cima do botão de fechar */
+    transition: opacity .3s;
+  }
+  .bookcase:not(:has(.is-open)) .empty-hint { opacity: 1; transition-delay: 1s; }
 }
 
-/* A área sensível é o .book, que fica parado: a lombada se mexe sem fugir do ponteiro. */
-@media (min-width: 901px) and (hover: hover) {
-  .book:not(.is-open):hover .book-body {
-    transform: translateZ(2.2rem) rotateY(-16deg);
-    transition: transform .35s var(--ease);
-  }
+/* A área sensível é o .book, que fica parado: o livro se mexe sem fugir do ponteiro. */
+@media (min-width: 1024px) and (hover: hover) {
+  .book:not(.is-open):hover .book-body { translate: 1.3rem 0; transition: translate .3s var(--ease); }
 }
-@media (min-width: 1240px) { .shelf-extras { display: block; } }
 
 /* ---------- Projetos: um livro aberto para cada ---------- */
 
@@ -333,7 +381,7 @@ main { padding-top: clamp(3.5rem, 8vw, 7rem); }
   align-content: start;
   gap: 1.1rem;
 }
-html:not(.js) :is(.demo, .mirror-flip) { display: none; }
+html:not(.js) :is(.demo, .mirror-flip, .empty-hint) { display: none; }
 
 /* Variante para demonstração alta: ela desce para baixo do texto, e as duas partes usam a largura toda. */
 @media (min-width: 901px) {
@@ -576,39 +624,33 @@ html:not(.js) :is(.demo, .mirror-flip) { display: none; }
 
 /* ---------- Telas menores ---------- */
 
-/* As lombadas ficam na prateleira, e o livro escolhido abre logo abaixo dela. */
-@media (max-width: 900px) {
-  .bookcase { min-height: 0; }
-  .name { font-size: calc(var(--content) * .1575); white-space: normal; }
-
-  .shelf {
-    --h: clamp(12rem, 52vw, 19rem);
-    --spread: clamp(15.5rem, 58vw, 24rem);
+/* Sem espaço à direita, a estante ocupa a largura toda e o livro escolhido abre logo abaixo dela. */
+@media (max-width: 1023.980px) {
+  .bookcase {
+    --plank: 8px;
+    --pad: .5rem;
+    --t: clamp(3rem, 12.6vw, 5.4rem);
+    --h: calc(var(--t) / .2);
+    --row: calc(var(--t) + .45rem + var(--plank));
+    --planks: calc(var(--groups) - 1);
     --d: calc(var(--content) / 2);
-    --drop: calc(var(--h) + 14px + 1.4rem);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding-bottom: calc(var(--spread) + 14px + 1.4rem);
+    --spread: clamp(15.2rem, 58vw, 27rem);
+    --name-top: clamp(1.2rem, 3svh, 2.6rem);
+    padding-bottom: calc(var(--spread) + 2.2rem);
   }
-  .shelf::after {
-    content: "";
-    position: absolute;
-    top: var(--h);
-    left: calc(-1 * var(--gutter));
-    width: 100vw;
-    height: 14px;
-    background: var(--wine);
-  }
-  .shelf-extras, .shelf-board, .page-close { display: none; }
+  .intro { margin-block: clamp(1rem, 2.4svh, 1.8rem); }
+  .shelves { margin-inline: var(--gutter); }
+  .shelf-decor, .empty-hint, .page-close { display: none; }
 
-  .book { align-self: end; }
+  .book { width: calc(100% * var(--tall)); }
+  .book:last-of-type { margin-bottom: 0; }
   .book-body { height: 100%; }
   .spine { transition: translate .35s var(--ease); }
-  .is-open .spine { translate: 0 -.8rem; }
+  .is-open .spine { translate: .9rem 0; }
 
   .page, .cover {
     position: absolute;
-    top: var(--drop);
+    top: calc(var(--groups) * var(--row) + 14px + .9rem);
     left: 50%;
     width: 50%;
     height: var(--spread);
@@ -628,7 +670,11 @@ html:not(.js) :is(.demo, .mirror-flip) { display: none; }
   }
   .is-open :is(.page, .cover) { opacity: 1; visibility: visible; transition: opacity .2s; }
   .is-open .cover { transform: perspective(1300px) rotateY(-180deg); transition: opacity .2s, transform .8s .1s var(--ease); }
+}
 
+@media (max-width: 900px) {
+  .bookcase { --name-size: calc(var(--content) * .1575); }
+  .name { white-space: normal; }
   .sheet { grid-template-columns: minmax(0, 1fr); }
   .lying-book { grid-template-columns: minmax(0, 1fr); align-content: center; }
 }

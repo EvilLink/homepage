@@ -1,0 +1,22 @@
+/* Voz: a foto da banda e o álbum, com a lista de faixas. */
+
+.band { display: block; width: 100%; height: auto; margin-top: 1.8rem; border-radius: 5px; }
+.story .facts dd { grid-column: 2; }
+.story .facts span { color: var(--wine-soft); font-weight: 400; white-space: nowrap; }
+
+.record { display: grid; align-content: start; gap: 1.1rem; }
+.record .plate img { display: block; width: 100%; height: auto; }
+.record .button { text-decoration: none; }
+
+.tracks { margin: 0; padding: 0; list-style: none; counter-reset: track; }
+.tracks li {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  gap: .6rem;
+  padding-block: .45rem;
+  border-top: 1px solid var(--quiet-deep);
+  counter-increment: track;
+}
+.tracks li::before { content: counter(track); color: var(--wine-soft); }
+.tracks a { font-weight: 600; }
+.tracks span { color: var(--wine-soft); font-variant-numeric: tabular-nums; }

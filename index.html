@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruno Brunnett (EvilLink)</title>
+  <meta name="description" content="Bruno Brunnett cuida do arquivo do Cadastro Único em Bayeux e escreveu o sistema que diz onde cada documento está. C#, Kotlin e IA para jogos.">
+  <meta name="theme-color" content="#EFF4EF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Bruno Brunnett (EvilLink)">
+  <meta property="og:description" content="Cuido do arquivo do Cadastro Único em Bayeux e escrevi o sistema que diz onde cada documento está.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#sisgerarq">Ir para os projetos</a>
+
+  <header class="room" id="top">
+    <h1 class="name"><span>Bruno</span> <span class="cut">Brunnett</span></h1>
+
+    <div class="intro">
+      <p>Cuido do arquivo do Cadastro Único em Bayeux, na Paraíba, e escrevi o sistema que diz onde cada documento está. Estudo Ciência da Computação na UFPB, com foco em C# e IA para jogos.</p>
+      <form class="search" role="search">
+        <label for="query">O que você procura?</label>
+        <input id="query" type="search" placeholder="C#, Android, mestrado…" autocomplete="off" spellcheck="false">
+        <div class="results" role="status"></div>
+      </form>
+    </div>
+
+    <!-- Projeto novo: acrescente a pasta (li) na gaveta e a seção dele no main. A busca lê o nome da pasta e o data-terms. -->
+    <nav class="stage" aria-label="Gavetas do armário">
+      <div class="armario">
+        <div class="armario-top"></div>
+
+        <div class="slot" style="--reach:1">
+          <div class="gaveta" data-name="Sistemas">
+            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-sistemas"><span class="handle"></span><span class="label"><span>Sistemas</span></span></button>
+            <ul class="pastas" id="gaveta-sistemas">
+              <li class="pasta" style="--i:0;--x:3%;--color:var(--yellow)"><a href="#sisgerarq" data-terms="sistema c# csharp .net dotnet winforms windows desktop postgresql sql ef core ddd mvp arquitetura arquivo cadastro unico bayeux trabalho servidor publico"><span>SisGerArq</span></a></li>
+              <li class="pasta" style="--i:1;--x:34%;--color:var(--red);--on-color:#fff"><a href="#churrascator" data-terms="android kotlin jetpack compose room hilt offline pix churrasco aplicativo app celular testes"><span>Churrascator</span></a></li>
+              <li class="pasta" style="--i:2;--x:70%;--color:var(--blue);--on-color:#fff"><a href="#dev-skills" data-terms="ia inteligencia artificial claude code agentes python plugins skills tdd testes ddd arquitetura"><span>dev-skills</span></a></li>
+            </ul>
+            <i class="side side-left"></i><i class="side side-right"></i>
+          </div>
+        </div>
+
+        <div class="slot" style="--reach:.78">
+          <div class="gaveta" data-name="Estudos">
+            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-estudos"><span class="handle"></span><span class="label"><span>Estudos</span></span></button>
+            <ul class="pastas" id="gaveta-estudos">
+              <li class="pasta" style="--i:0;--x:3%;--color:var(--green);--on-color:#fff"><a href="#computacao" data-terms="ciencia da computacao ufpb graduacao faculdade curso estudos"><span>Computação</span></a></li>
+              <li class="pasta" style="--i:1;--x:42%;--color:var(--yellow)"><a href="#religioes" data-terms="religiao mestrado mestre graduacao ufpb estudos"><span>Ciências das Religiões</span></a></li>
+            </ul>
+            <i class="side side-left"></i><i class="side side-right"></i>
+          </div>
+        </div>
+
+        <div class="slot" style="--reach:.63">
+          <div class="gaveta" data-name="Fora do expediente">
+            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-fora"><span class="handle"></span><span class="label"><span>Fora do expediente</span></span></button>
+            <ul class="pastas" id="gaveta-fora">
+              <li class="pasta" style="--i:0;--x:3%;--color:var(--red);--on-color:#fff"><a href="#voz" data-terms="vocalista musica musico canto cantor"><span>Voz</span></a></li>
+              <li class="pasta" style="--i:1;--x:34%;--color:var(--blue);--on-color:#fff"><a href="#jogos" data-terms="games gamer jogador ia para jogos inteligencia artificial"><span>Jogos</span></a></li>
+            </ul>
+            <i class="side side-left"></i><i class="side side-right"></i>
+          </div>
+        </div>
+
+        <div class="slot" style="--reach:.53">
+          <div class="gaveta" data-name="Contato">
+            <button class="front" type="button" aria-expanded="false" aria-controls="gaveta-contato"><span class="handle"></span><span class="label"><span>Contato</span></span></button>
+            <ul class="pastas" id="gaveta-contato">
+              <li class="pasta" style="--i:0;--x:3%;--color:var(--yellow)"><a href="https://github.com/EvilLink" data-terms="contato evillink codigo perfil falar"><span>GitHub</span></a></li>
+            </ul>
+            <i class="side side-left"></i><i class="side side-right"></i>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="floor"></div>
+  </header>
+
+  <main>
+    <section class="folder" id="sisgerarq" style="--color:var(--yellow);--on-color:var(--ink)">
+      <div class="folder-top">
+        <h2 class="tab">SisGerArq</h2>
+        <a class="back" href="#top" aria-label="Voltar ao armário">Voltar<span class="back-rest"> ao armário</span></a>
+      </div>
+      <div class="cover"><div class="sheet">
+        <div class="story">
+          <p class="lead">O arquivo de papel que responde onde está cada documento</p>
+          <p>Cada documento é escaneado, cadastrado e recebe um endereço: armário, gaveta e pasta. Quando uma pasta enche, o sistema indica a próxima e cria o que faltar.</p>
+          <p>Nasceu da rotina do meu setor: sou servidor público em Bayeux há 12 anos e respondo pelo arquivo do Cadastro Único.</p>
+          <p>A versão 3 refez o sistema por dentro e trocou o SQLite por um PostgreSQL na rede, usado por todos os computadores do setor.</p>
+          <dl class="facts">
+            <dt>Feito com</dt><dd>C#, .NET 10, WinForms, EF Core e PostgreSQL</dd>
+            <dt>Arquitetura</dt><dd>DDD em camadas, com MVP nas telas</dd>
+            <dt>Desde</dt><dd>junho de 2024</dd>
+            <dt>Versão atual</dt><dd>3.0.0, de dezembro de 2026</dd>
+            <dt>Código</dt><dd>repositório privado</dd>
+          </dl>
+        </div>
+        <div class="demo storage">
+          <h3>Guarde documentos e veja o endereço</h3>
+          <div class="storage-armario" aria-hidden="true"></div>
+          <div role="status">
+            <p class="address"></p>
+            <p class="address-note"></p>
+          </div>
+          <div class="actions">
+            <button class="button" type="button" data-add="1">Guardar um documento</button>
+            <button class="button button-quiet" type="button" data-add="10">Guardar dez</button>
+          </div>
+          <p class="note">Versão simplificada da regra do sistema, com oito documentos por pasta.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="folder" id="churrascator" style="--color:var(--red);--on-color:#fff">
+      <div class="folder-top">
+        <h2 class="tab">Churrascator</h2>
+        <a class="back" href="#top" aria-label="Voltar ao armário">Voltar<span class="back-rest"> ao armário</span></a>
+      </div>
+      <div class="cover"><div class="sheet sheet-stacked">
+        <div class="story">
+          <p class="lead">Quanto comprar, quanto custa e quanto cada um paga</p>
+          <p>Aplicativo Android para organizar churrasco entre amigos, sem conta, sem internet e sem anúncio. Você diz quem vai e monta o cardápio. Ele calcula a compra, divide a conta e escreve o resumo para o grupo do WhatsApp.</p>
+          <p>Quem não bebe não paga a cerveja, e quem não come carne não paga a picanha. A conta é feita em centavos inteiros, para a soma das partes bater com o total.</p>
+          <dl class="facts">
+            <dt>Feito com</dt><dd>Kotlin, Jetpack Compose, Room e Hilt</dd>
+            <dt>Catálogo</dt><dd>88 itens</dd>
+            <dt>Testes</dt><dd>49 testes unitários</dd>
+            <dt>Versão atual</dt><dd>1.0.0, de dezembro de 2026</dd>
+            <dt>Código</dt><dd>repositório privado</dd>
+          </dl>
+        </div>
+        <form class="demo barbecue">
+          <h3>Monte um churrasco</h3>
+          <div>
+            <div class="stepper"><label for="meat-drink">Comem carne e bebem</label><input id="meat-drink" type="number" min="0" max="40" value="2" inputmode="numeric"></div>
+            <div class="stepper"><label for="meat-only">Comem carne e não bebem</label><input id="meat-only" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
+            <div class="stepper"><label for="veg-drink">Vegetarianos que bebem</label><input id="veg-drink" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
+            <div class="stepper"><label for="kids">Crianças, que não pagam</label><input id="kids" type="number" min="0" max="40" value="1" inputmode="numeric"></div>
+            <div class="stepper"><label for="hours">Horas de churrasco</label><input id="hours" type="number" min="2" max="10" value="4" inputmode="numeric"></div>
+          </div>
+          <div class="receipt"></div>
+          <p class="receipt-status visually-hidden" role="status"></p>
+          <p class="note">Mesmas fórmulas do aplicativo, com quatro dos 88 itens e preços de exemplo.</p>
+        </form>
+      </div></div>
+    </section>
+
+    <section class="folder" id="dev-skills" style="--color:var(--blue);--on-color:#fff">
+      <div class="folder-top">
+        <h2 class="tab">dev-skills</h2>
+        <a class="back" href="#top" aria-label="Voltar ao armário">Voltar<span class="back-rest"> ao armário</span></a>
+      </div>
+      <div class="cover"><div class="sheet">
+        <div class="story">
+          <p class="lead">As regras que os agentes de IA seguem nos meus projetos</p>
+          <p>Três plugins para o Claude Code e outros agentes que leem SKILL.md. Cada um cuida de uma parte e funciona sozinho.</p>
+          <p>O SisGerArq segue dois deles: o de governança e o de arquitetura.</p>
+          <dl class="facts">
+            <dt>Feito com</dt><dd>Markdown e Python</dd>
+            <dt>Licença</dt><dd>MIT</dd>
+            <dt>Código</dt><dd><a href="https://github.com/EvilLink/dev-skills">github.com/EvilLink/dev-skills</a></dd>
+          </dl>
+        </div>
+        <div class="plugins">
+          <dl>
+            <dt>regras-de-projeto</dt>
+            <dd>Como o trabalho anda no repositório: proposta, lote, registro e avanço contado por script. Nada muda sem o ok de quem pediu.</dd>
+            <dt>arquitetura-ddd-n-layered</dt>
+            <dd>Camadas, dependências e decisões de um DDD pragmático, para qualquer linguagem.</dd>
+            <dt>regras-de-tdd</dt>
+            <dd>Lê o repositório e escreve nele as regras de teste daquele projeto.</dd>
+          </dl>
+          <h3 id="install">Para instalar no Claude Code</h3>
+          <div class="command">
+            <code>claude plugin marketplace add <span>EvilLink/dev-skills</span></code>
+            <button class="button" type="button" data-copy>Copiar</button>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <div class="pile">
+      <section class="strip" id="computacao" style="--color:var(--green);--on-color:#fff;--x:var(--tab-offset)">
+        <h2 class="tab">Computação</h2>
+        <p>Estou no 7º período de Ciência da Computação na UFPB. O foco é C# e IA para jogos.</p>
+      </section>
+      <section class="strip" id="religioes" style="--color:var(--yellow);--on-color:var(--ink);--x:26%">
+        <h2 class="tab">Ciências das Religiões</h2>
+        <p>Sou graduado e mestre em Ciências das Religiões, também pela UFPB.</p>
+      </section>
+      <section class="strip" id="voz" style="--color:var(--red);--on-color:#fff;--x:8%">
+        <h2 class="tab">Voz</h2>
+        <p>Sou músico, e o meu instrumento é a voz.</p>
+      </section>
+      <section class="strip" id="jogos" style="--color:var(--blue);--on-color:#fff;--x:44%">
+        <h2 class="tab">Jogos</h2>
+        <p>Jogo há mais de três décadas. Hoje estudo também o outro lado da tela: a IA que controla os personagens.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="exit" id="contato">
+    <p class="exit-text">O que é público está no GitHub, e é por lá que a gente conversa.</p>
+    <a class="exit-link" href="https://github.com/EvilLink">
+      <span class="exit-name"><span class="cut">EvilLink</span></span>
+      <span class="exit-url">Abrir github.com/EvilLink</span>
+    </a>
+    <div class="floor"></div>
+  </footer>
+</body>
+</html>

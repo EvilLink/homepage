@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <title>SisGerArq | Bruno Brunnett</title>
-  <meta name="description" content="O arquivo de papel que responde onde está cada documento. Sistema para Windows em C#, .NET 10 e PostgreSQL.">
+  <meta name="description" content="Um módulo para cada setor de um órgão público, do Cadastro Único à Habitação. Sistema para Windows em C#, .NET 10 e PostgreSQL.">
   <meta property="og:title" content="SisGerArq | Bruno Brunnett">
-  <meta property="og:description" content="O arquivo de papel que responde onde está cada documento.">
+  <meta property="og:description" content="Um módulo para cada setor de um órgão público, do Cadastro Único à Habitação.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#150C19">
   <meta property="og:type" content="website">
@@ -34,28 +34,92 @@
       <h1 class="display volume-spine">SisGerArq</h1>
       <div class="sheet">
         <div class="story">
-          <p class="lead">O arquivo de papel que responde onde está cada documento</p>
-          <p>Cada documento é escaneado, cadastrado e recebe um endereço: armário, gaveta e pasta. Quando uma pasta enche, o sistema indica a próxima e cria o que faltar.</p>
-          <p>Nasceu da rotina do meu setor: sou servidor público em Bayeux há 12 anos e respondo pelo arquivo do Cadastro Único.</p>
-          <p>A versão 3 refez o sistema por dentro e trocou o SQLite por um PostgreSQL na rede, usado por todos os computadores do setor.</p>
+          <p class="lead">Um módulo para cada setor de um órgão público</p>
+        </div>
+        <div class="example-intro">
+          <h2>Cada torre é um setor, e cada janela, um subsetor</h2>
+          <p>A pessoa só abre o que foi liberado na conta dela, e quem libera é o gerente do setor ou um administrador. <span class="castle-hint">Acenda as janelas que uma conta pode abrir.</span></p>
+        </div>
+        <div class="castle">
+          <!-- Subsetor novo: acrescente-o na lista da torre. O que já tem telas leva o is-ready.
+               Setor novo: copie um .tower e reveja as colunas e o lugar da lua no sisgerarq.css. -->
+          <ul class="plate towers">
+            <li class="tower">
+              <h3>Cadastro Único</h3>
+              <ul>
+                <li class="room is-ready">Arquivo</li>
+                <li class="room">Coordenação</li>
+                <li class="room">Assistência Social</li>
+                <li class="room">Recepção</li>
+              </ul>
+            </li>
+            <li class="tower">
+              <h3>Recursos Humanos</h3>
+              <ul>
+                <li class="room is-ready">Pessoas</li>
+                <li class="room">Documentos</li>
+                <li class="room">Frequência</li>
+              </ul>
+            </li>
+            <li class="tower">
+              <h3>Financeiro</h3>
+              <ul>
+                <li class="room">Pagamentos</li>
+                <li class="room">Compras</li>
+              </ul>
+            </li>
+            <li class="tower">
+              <h3>Arquivo Geral</h3>
+              <ul>
+                <li class="room">Arquivo</li>
+              </ul>
+            </li>
+            <li class="tower">
+              <h3>Habitação</h3>
+              <ul>
+                <li class="room">Recepção</li>
+                <li class="room">Inscrições</li>
+                <li class="room">Assistência Social</li>
+                <li class="room">Aluguel Social</li>
+                <li class="room">Coordenação</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="actions">
+            <button class="button" type="button" data-light="true">Acender todas</button>
+            <button class="button button-quiet" type="button" data-light="false">Apagar todas</button>
+          </div>
+          <div class="access" role="status">
+            <p class="access-count"></p>
+            <p class="access-detail"></p>
+          </div>
+          <p class="note">Versão simplificada da regra do sistema. As janelas tracejadas são subsetores previstos, ainda sem telas.</p>
+        </div>
+        <div class="story">
+          <p>Nasceu em 2024 como um sistema de arquivo, e o nome vem daí. Sou servidor público em Bayeux há 12 anos e respondo pelo arquivo do Cadastro Único, que virou o primeiro subsetor: cada documento escaneado recebe um endereço, com armário, gaveta e pasta.</p>
+          <p>A versão 4, em desenvolvimento, traz os módulos. Ela sai com dois subsetores prontos: Arquivo, no Cadastro Único, e Pessoas, em Recursos Humanos, que reúne as equipes de todos os setores. Os outros já têm lugar no sistema e ganham as telas nas versões seguintes.</p>
           <dl class="facts">
             <dt>Feito com</dt><dd>C#, .NET 10, WinForms, EF Core e PostgreSQL</dd>
             <dt>Arquitetura</dt><dd>DDD em camadas, com MVP nas telas</dd>
             <dt>Desde</dt><dd>junho de 2024</dd>
             <dt>Versão atual</dt><dd>3.0.0, de dezembro de 2026</dd>
+            <dt>Próxima</dt><dd>4.0.0, com os módulos</dd>
             <dt>Código</dt><dd>repositório privado</dd>
           </dl>
         </div>
         <div class="demo storage">
-          <h2>Guarde documentos e veja o endereço</h2>
-          <div class="storage-armario" aria-hidden="true"></div>
-          <div role="status">
-            <p class="address"></p>
-            <p class="address-note"></p>
+          <div class="example-intro">
+            <h2>Por dentro do Arquivo, no Cadastro Único</h2>
+            <p>Cada pessoa preenche a própria pasta. Quando ela enche, o sistema indica o lugar e cria o que faltar.</p>
           </div>
+          <div class="storage-armario" aria-hidden="true"></div>
           <div class="actions">
             <button class="button" type="button" data-add="1">Guardar um documento</button>
             <button class="button button-quiet" type="button" data-add="10">Guardar dez</button>
+          </div>
+          <div role="status">
+            <p class="address"></p>
+            <p class="address-note"></p>
           </div>
           <p class="note">Versão simplificada da regra do sistema, com oito documentos por pasta.</p>
         </div>
